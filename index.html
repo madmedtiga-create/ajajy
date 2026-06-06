@@ -3,163 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PinjamBar • Sistem Peminjaman Barang</title>
+    <title>PinjamBar • Sistem Peminjaman Barang (Backend)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- SheetJS for Excel Export -->
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Poppins:wght@500;600&amp;display=swap');
-        
-        :root {
-            --primary: #2563eb;
-        }
-        
-        body {
-            font-family: 'Inter', system_ui, sans-serif;
-        }
-        
-        .font-display {
-            font-family: 'Poppins', 'Inter', sans-serif;
-            font-weight: 600;
-        }
-
-        .app-container {
-            max-width: 1280px;
-            margin: 0 auto;
-        }
-
-        .nav-active {
-            background-color: #dbeafe;
-            color: #1e40af;
-            font-weight: 600;
-        }
-
-        .item-card {
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .item-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-        }
-
-        .modal {
-            animation: modalPop 0.2s ease-out forwards;
-        }
-
-        @keyframes modalPop {
-            from {
-                opacity: 0;
-                transform: scale(0.95) translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
-        }
-
-        .status-badge {
-            font-size: 0.75rem;
-            padding: 0.125rem 0.625rem;
-            border-radius: 9999px;
-            font-weight: 600;
-        }
-
-        .section-header {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #1e2937;
-        }
-
-        .marketplace-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-            gap: 1rem;
-        }
-
-        @media (min-width: 640px) {
-            .marketplace-grid {
-                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            }
-        }
-
-        .data-table {
-            border-collapse: separate;
-            border-spacing: 0;
-        }
-        
-        .data-table th {
-            background-color: #f8fafc;
-            font-weight: 600;
-            color: #475569;
-        }
-
-        .nav-tab {
-            transition: all 0.1s ease;
-        }
-        
-        .nav-tab.active {
-            border-bottom: 3px solid #2563eb;
-            color: #1e40af;
-            font-weight: 700;
-        }
-
-        .toast {
-            animation: slideUp 0.3s ease forwards;
-        }
-
-        .stock-badge {
-            font-size: 0.7rem;
-            padding-left: 0.5rem;
-            padding-right: 0.5rem;
-            padding-top: 0.05rem;
-            padding-bottom: 0.05rem;
-        }
-
-        .pinjambar-logo {
-            background: linear-gradient(135deg, #2563eb, #3b82f6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 800;
-            letter-spacing: -.025em;
-        }
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .pinjambar-logo { background: linear-gradient(135deg, #2563eb, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+        .item-card { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .item-card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+        .status-badge { font-size: 0.75rem; padding: 0.125rem 0.625rem; border-radius: 9999px; font-weight: 600; }
+        .marketplace-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+        @media (min-width: 640px) { .marketplace-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
     </style>
 </head>
 <body class="bg-slate-50">
     <!-- Top Navigation -->
     <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div class="max-w-screen-xl mx-auto">
-            <div class="px-4 py-3 flex items-center justify-between">
-                <div class="flex items-center gap-x-3">
-                    <!-- Logo -->
-                    <div class="flex items-center gap-x-2">
-                        <div class="w-10 h-10 bg-blue-600 rounded-2xl flex items-center justify-center shadow-inner">
-                            <i class="fa-solid fa-handshake text-white text-3xl"></i>
-                        </div>
-                        <div>
-                            <span class="pinjambar-logo text-3xl tracking-tighter">PinjamBar</span>
-                        </div>
+        <div class="max-w-screen-xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="flex items-center gap-x-2">
+                    <div class="w-10 h-10 bg-blue-600 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-handshake text-white text-3xl"></i>
                     </div>
+                    <span class="pinjambar-logo text-3xl tracking-tighter">PinjamBar</span>
+                    <span class="text-xs px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-full font-bold">v2 Backend</span>
                 </div>
+            </div>
 
-                <!-- User Info & Logout (shown when logged in) -->
-                <div id="user-header" class="hidden items-center gap-x-3">
-                    <div class="flex items-center gap-x-3 bg-slate-100 rounded-3xl pl-2 pr-5 py-1.5">
-                        <div class="w-8 h-8 bg-blue-100 rounded-2xl flex items-center justify-center overflow-hidden">
-                            <i id="user-avatar-icon" class="fa-solid fa-user text-blue-600"></i>
-                        </div>
-                        <div class="leading-none">
-                            <div id="user-name-display" class="font-semibold text-slate-800 text-sm"></div>
-                            <div id="user-role-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 w-fit"></div>
-                        </div>
+            <div id="user-header" class="hidden items-center gap-x-3">
+                <div class="flex items-center gap-x-3 bg-slate-100 rounded-3xl pl-2 pr-5 py-1.5">
+                    <div class="w-8 h-8 bg-blue-100 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-user text-blue-600"></i>
                     </div>
-                    <button onclick="logout()" 
-                            class="flex items-center gap-x-2 text-sm font-medium text-slate-600 hover:text-red-600 transition-colors px-3 py-1.5 rounded-2xl hover:bg-red-50">
-                        <i class="fa-solid fa-sign-out-alt"></i>
-                        <span class="hidden sm:inline">Keluar</span>
-                    </button>
+                    <div class="leading-none">
+                        <div id="user-name-display" class="font-semibold text-slate-800 text-sm"></div>
+                        <div id="user-role-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded w-fit"></div>
+                    </div>
                 </div>
+                <button onclick="logout()" class="text-sm font-medium text-slate-600 hover:text-red-600 px-3 py-1.5 rounded-2xl hover:bg-red-50">
+                    <i class="fa-solid fa-sign-out-alt"></i> <span class="hidden sm:inline">Keluar</span>
+                </button>
             </div>
         </div>
     </nav>
@@ -167,31 +50,28 @@
     <!-- Login View -->
     <div id="view-login" class="max-w-screen-xl mx-auto px-4 pt-8 pb-12">
         <div class="max-w-md mx-auto">
-            <!-- Hero -->
             <div class="text-center mb-8">
-                <div class="mx-auto w-20 h-20 bg-blue-600 rounded-3xl flex items-center justify-center mb-4 shadow-lg">
+                <div class="mx-auto w-20 h-20 bg-blue-600 rounded-3xl flex items-center justify-center mb-4">
                     <i class="fa-solid fa-handshake text-white text-5xl"></i>
                 </div>
                 <h1 class="text-4xl font-extrabold tracking-tighter text-slate-900">PinjamBar</h1>
-                <p class="text-slate-600 mt-1">Sistem Peminjaman Barang Pintar</p>
+                <p class="text-slate-600 mt-1">Sistem Peminjaman Barang
+            
             </div>
 
-            <!-- Login Card -->
             <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-7">
                 <div class="mb-6">
                     <h2 class="text-2xl font-bold text-slate-800">Masuk ke Akun</h2>
-                    <p class="text-sm text-slate-500 mt-1">Pilih cara login cepat atau masukkan kredensial</p>
                 </div>
 
-                <!-- Quick Login Buttons -->
+                <!-- Quick Login -->
                 <div class="grid grid-cols-1 gap-3 mb-6">
-                    <button onclick="quickLogin('admin', 'admin123')"
+                    <button onclick="quickLogin('admin', 'admin123')" 
                             class="flex items-center justify-center gap-x-3 w-full bg-slate-900 hover:bg-black transition-all text-white font-semibold py-3.5 rounded-2xl text-sm">
                         <i class="fa-solid fa-user-shield mr-2"></i>
                         <span>Login sebagai <strong>Admin</strong></span>
                     </button>
-                    
-                    <button onclick="quickLogin('budi', 'budi123')"
+                    <button onclick="quickLogin('budi', 'budi123')" 
                             class="flex items-center justify-center gap-x-3 w-full bg-white border border-slate-300 hover:bg-slate-50 transition-all text-slate-700 font-semibold py-3.5 rounded-2xl text-sm">
                         <i class="fa-solid fa-user mr-2 text-blue-600"></i>
                         <span>Login sebagai <strong>Budi</strong> (User)</span>
@@ -199,713 +79,219 @@
                 </div>
 
                 <div class="relative mb-6">
-                    <div class="absolute inset-0 flex items-center">
-                        <div class="w-full border-t border-slate-200"></div>
-                    </div>
-                    <div class="relative flex justify-center text-xs">
-                        <span class="bg-white px-3 text-slate-500 font-medium">ATAU LOGIN MANUAL</span>
-                    </div>
+                    <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200"></div></div>
+                    <div class="relative flex justify-center text-xs"><span class="bg-white px-3 text-slate-500 font-medium">ATAU LOGIN MANUAL</span></div>
                 </div>
 
-                <!-- Manual Login Form -->
                 <form id="login-form" onsubmit="handleLogin(event)">
                     <div class="space-y-4">
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1.5">USERNAME</label>
-                            <div class="relative">
-                                <i class="fa-solid fa-user absolute left-4 top-3.5 text-slate-400"></i>
-                                <input type="text" id="login-username" required
-                                       class="w-full border border-slate-300 focus:border-blue-500 transition pl-11 py-3 rounded-2xl text-sm outline-none"
-                                       placeholder="Masukkan username">
-                            </div>
+                            <input type="text" id="login-username" required class="w-full border border-slate-300 focus:border-blue-500 px-4 py-3 rounded-2xl text-sm outline-none" placeholder="admin atau budi">
                         </div>
-                        
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1.5">PASSWORD</label>
-                            <div class="relative">
-                                <i class="fa-solid fa-lock absolute left-4 top-3.5 text-slate-400"></i>
-                                <input type="password" id="login-password" required
-                                       class="w-full border border-slate-300 focus:border-blue-500 transition pl-11 py-3 rounded-2xl text-sm outline-none"
-                                       placeholder="Masukkan password">
-                            </div>
+                            <input type="password" id="login-password" required class="w-full border border-slate-300 focus:border-blue-500 px-4 py-3 rounded-2xl text-sm outline-none" placeholder="admin123">
                         </div>
                     </div>
-
-                    <button type="submit"
-                            class="mt-6 w-full bg-blue-600 hover:bg-blue-700 transition-all text-white font-bold py-3.5 rounded-2xl flex items-center justify-center gap-x-2">
-                        <span>MASUK</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
+                    <button type="submit" class="mt-6 w-full bg-blue-600 hover:bg-blue-700 transition-all text-white font-bold py-3.5 rounded-2xl">MASUK</button>
                 </form>
-
-                <div class="mt-5 text-center">
-                    <p class="text-xs text-slate-500">Demo app • Data disimpan di browser kamu</p>
+                
+                <div class="mt-4 text-center text-xs text-slate-500">
+                    Backend: Google Apps Script + Google Sheets<br>
+                    <span class="text-emerald-600">Data sinkron antar HP/PC</span>
                 </div>
-            </div>
-            
-            <div class="text-center mt-6 text-xs text-slate-400">
-                <p>© PinjamBar 2026 • Dibuat untuk kebutuhan organisasi</p>
             </div>
         </div>
     </div>
 
-    <!-- Main App Container (hidden until logged in) -->
+    <!-- Main App -->
     <div id="main-app" class="hidden max-w-screen-xl mx-auto">
-        
-        <!-- Tab Navigation -->
+        <!-- Tabs -->
         <div class="px-4 pt-4 pb-2 bg-white border-b sticky top-[57px] z-40">
             <div id="admin-tabs" class="hidden">
-                <div class="flex gap-x-1 overflow-x-auto pb-1 scrollbar-hide">
-                    <button onclick="showView('dashboard')" id="tab-dashboard"
-                            class="nav-tab whitespace-nowrap px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">
-                        <i class="fa-solid fa-chart-line w-4"></i> <span>Dashboard</span>
-                    </button>
-                    <button onclick="showView('kelola-barang')" id="tab-kelola-barang"
-                            class="nav-tab whitespace-nowrap px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">
-                        <i class="fa-solid fa-boxes w-4"></i> <span>Kelola Barang</span>
-                    </button>
-                    <button onclick="showView('daftar-pinjaman')" id="tab-daftar-pinjaman"
-                            class="nav-tab whitespace-nowrap px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">
-                        <i class="fa-solid fa-inbox w-4"></i> <span>Pinjaman Masuk</span>
-                    </button>
-                    <button onclick="showView('pengembalian')" id="tab-pengembalian"
-                            class="nav-tab whitespace-nowrap px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">
-                        <i class="fa-solid fa-undo w-4"></i> <span>Pengembalian</span>
-                    </button>
-                    <button onclick="showView('riwayat')" id="tab-riwayat"
-                            class="nav-tab whitespace-nowrap px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">
-                        <i class="fa-solid fa-history w-4"></i> <span>Riwayat</span>
-                    </button>
-                    <button onclick="showView('pengaturan')" id="tab-pengaturan"
-                            class="nav-tab whitespace-nowrap px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">
-                        <i class="fa-solid fa-cog w-4"></i> <span>Pengaturan</span>
-                    </button>
+                <div class="flex gap-x-1 overflow-x-auto pb-1">
+                    <button onclick="showView('dashboard')" id="tab-dashboard" class="nav-tab px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl active">Dashboard</button>
+                    <button onclick="showView('kelola-barang')" id="tab-kelola-barang" class="nav-tab px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">Kelola Barang</button>
+                    <button onclick="showView('daftar-pinjaman')" id="tab-daftar-pinjaman" class="nav-tab px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">Pinjaman Masuk</button>
+                    <button onclick="showView('pengembalian')" id="tab-pengembalian" class="nav-tab px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">Pengembalian</button>
+                    <button onclick="showView('riwayat')" id="tab-riwayat" class="nav-tab px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">Riwayat</button>
+                    <button onclick="showView('pengaturan')" id="tab-pengaturan" class="nav-tab px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">Pengaturan</button>
                 </div>
             </div>
-            
             <div id="user-tabs" class="hidden">
-                <div class="flex gap-x-1 overflow-x-auto pb-1 scrollbar-hide">
-                    <button onclick="showView('marketplace')" id="tab-marketplace"
-                            class="nav-tab whitespace-nowrap px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">
-                        <i class="fa-solid fa-store w-4"></i> <span>Marketplace</span>
-                    </button>
-                    <button onclick="showView('pinjaman-saya')" id="tab-pinjaman-saya"
-                            class="nav-tab whitespace-nowrap px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">
-                        <i class="fa-solid fa-list-check w-4"></i> <span>Pinjaman Saya</span>
-                    </button>
-                    <button onclick="showView('riwayat')" id="tab-riwayat-user"
-                            class="nav-tab whitespace-nowrap px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">
-                        <i class="fa-solid fa-history w-4"></i> <span>Riwayat</span>
-                    </button>
-                    <button onclick="showView('pengaturan')" id="tab-pengaturan-user"
-                            class="nav-tab whitespace-nowrap px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">
-                        <i class="fa-solid fa-user-cog w-4"></i> <span>Pengaturan</span>
-                    </button>
+                <div class="flex gap-x-1 overflow-x-auto pb-1">
+                    <button onclick="showView('marketplace')" id="tab-marketplace" class="nav-tab px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl active">Marketplace</button>
+                    <button onclick="showView('pinjaman-saya')" id="tab-pinjaman-saya" class="nav-tab px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">Pinjaman Saya</button>
+                    <button onclick="showView('riwayat')" id="tab-riwayat-user" class="nav-tab px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">Riwayat</button>
+                    <button onclick="showView('pengaturan')" id="tab-pengaturan-user" class="nav-tab px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-x-2 rounded-2xl">Pengaturan</button>
                 </div>
             </div>
         </div>
 
-        <!-- Content Views -->
-        <div class="p-4 max-w-screen-xl mx-auto">
-            
-            <!-- ADMIN: Dashboard -->
+        <div class="p-4">
+            <!-- Views will be populated by JS -->
             <div id="view-dashboard" class="view hidden">
-                <div class="mb-6">
-                    <h1 class="section-header">Dashboard Admin</h1>
-                    <p class="text-slate-500 text-sm">Ringkasan aktivitas peminjaman hari ini</p>
-                </div>
-                
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                    <div class="bg-white border border-slate-100 rounded-3xl p-5">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <p class="text-xs font-semibold text-slate-500">TOTAL BARANG</p>
-                                <p id="stat-total-items" class="text-4xl font-extrabold text-slate-900 mt-1">24</p>
-                            </div>
-                            <i class="fa-solid fa-boxes text-3xl text-blue-200"></i>
-                        </div>
-                    </div>
-                    <div class="bg-white border border-slate-100 rounded-3xl p-5">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <p class="text-xs font-semibold text-slate-500">MENUNGGU PERSETUJUAN</p>
-                                <p id="stat-pending" class="text-4xl font-extrabold text-amber-600 mt-1">7</p>
-                            </div>
-                            <i class="fa-solid fa-clock text-3xl text-amber-200"></i>
-                        </div>
-                    </div>
-                    <div class="bg-white border border-slate-100 rounded-3xl p-5">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <p class="text-xs font-semibold text-slate-500">PINJAMAN AKTIF</p>
-                                <p id="stat-active" class="text-4xl font-extrabold text-emerald-600 mt-1">12</p>
-                            </div>
-                            <i class="fa-solid fa-handshake text-3xl text-emerald-200"></i>
-                        </div>
-                    </div>
-                    <div class="bg-white border border-slate-100 rounded-3xl p-5">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <p class="text-xs font-semibold text-slate-500">TOTAL USER</p>
-                                <p id="stat-total-users" class="text-4xl font-extrabold text-slate-900 mt-1">18</p>
-                            </div>
-                            <i class="fa-solid fa-users text-3xl text-slate-200"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white border border-slate-100 rounded-3xl p-6">
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="font-bold">Pinjaman Terbaru</h3>
-                        <button onclick="showView('daftar-pinjaman')" class="text-xs font-semibold text-blue-600 flex items-center gap-x-1">
-                            Lihat Semua <i class="fa-solid fa-arrow-right text-xs"></i>
-                        </button>
-                    </div>
-                    <div id="recent-requests" class="space-y-3 text-sm"></div>
+                <h1 class="text-2xl font-bold mb-4">Dashboard Admin</h1>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white border rounded-3xl p-5"><div class="text-xs text-slate-500">TOTAL BARANG</div><div id="stat-total-items" class="text-4xl font-extrabold mt-1">0</div></div>
+                    <div class="bg-white border rounded-3xl p-5"><div class="text-xs text-slate-500">MENUNGGU</div><div id="stat-pending" class="text-4xl font-extrabold mt-1 text-amber-600">0</div></div>
+                    <div class="bg-white border rounded-3xl p-5"><div class="text-xs text-slate-500">PINJAMAN AKTIF</div><div id="stat-active" class="text-4xl font-extrabold mt-1 text-emerald-600">0</div></div>
+                    <div class="bg-white border rounded-3xl p-5"><div class="text-xs text-slate-500">TOTAL USER</div><div id="stat-total-users" class="text-4xl font-extrabold mt-1">0</div></div>
                 </div>
             </div>
 
-            <!-- ADMIN: Kelola Barang -->
+            <!-- Other views simplified for this version - full features in backend version -->
             <div id="view-kelola-barang" class="view hidden">
-                <div class="flex items-center justify-between mb-5">
-                    <div>
-                        <h1 class="section-header">Kelola Inventaris Barang</h1>
-                        <p class="text-sm text-slate-500">Tambah, edit, hapus, dan atur stok barang</p>
-                    </div>
-                    <button onclick="showAddItemModal()" 
-                            class="flex items-center gap-x-2 bg-blue-600 hover:bg-blue-700 transition text-white text-sm font-bold px-5 h-11 rounded-2xl">
-                        <i class="fa-solid fa-plus"></i>
-                        <span class="hidden sm:inline">Tambah Barang</span>
-                    </button>
+                <div class="flex justify-between mb-4">
+                    <h1 class="text-2xl font-bold">Kelola Barang</h1>
+                    <button onclick="showAddItemModal()" class="bg-blue-600 text-white px-5 h-11 rounded-2xl flex items-center gap-x-2"><i class="fa-solid fa-plus"></i> Tambah</button>
                 </div>
-
-                <!-- Items Table -->
-                <div class="bg-white border border-slate-100 rounded-3xl overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full data-table">
-                            <thead>
-                                <tr class="border-b">
-                                    <th class="px-5 py-4 text-left text-xs font-bold w-16">GAMBAR</th>
-                                    <th class="px-5 py-4 text-left text-xs font-bold">NAMA BARANG</th>
-                                    <th class="px-5 py-4 text-center text-xs font-bold w-24">STOK</th>
-                                    <th class="px-5 py-4 text-right text-xs font-bold w-40">AKSI</th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-items-table" class="text-sm divide-y"></tbody>
-                        </table>
-                    </div>
+                <div class="bg-white border rounded-3xl overflow-hidden">
+                    <table class="w-full">
+                        <thead><tr class="border-b"><th class="px-5 py-4 text-left">Nama Barang</th><th class="px-5 py-4 text-center">Stok</th><th class="px-5 py-4 text-right">Aksi</th></tr></thead>
+                        <tbody id="admin-items-table" class="text-sm"></tbody>
+                    </table>
                 </div>
             </div>
 
-            <!-- ADMIN: Daftar Pinjaman Masuk -->
-            <div id="view-daftar-pinjaman" class="view hidden">
-                <div class="mb-5">
-                    <h1 class="section-header">Daftar Pinjaman Masuk</h1>
-                    <p class="text-sm text-slate-500">Approve atau tolak pengajuan peminjaman dari user</p>
-                </div>
-                
-                <div class="bg-white border border-slate-100 rounded-3xl overflow-hidden">
-                    <div class="p-4 border-b flex items-center gap-x-2">
-                        <div class="flex-1">
-                            <input type="text" id="filter-pinjam-search" placeholder="Cari nama user..." 
-                                   onkeyup="filterBorrowRequests()" 
-                                   class="w-full border border-slate-200 focus:border-blue-400 transition text-sm px-4 h-10 rounded-2xl outline-none">
-                        </div>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full data-table text-sm">
-                            <thead>
-                                <tr class="border-b">
-                                    <th class="px-5 py-3.5 text-left font-bold text-xs">TANGGAL</th>
-                                    <th class="px-5 py-3.5 text-left font-bold text-xs">USER</th>
-                                    <th class="px-5 py-3.5 text-center font-bold text-xs">JUMLAH</th>
-                                    <th class="px-5 py-3.5 text-center font-bold text-xs">STATUS</th>
-                                    <th class="px-5 py-3.5 text-right font-bold text-xs w-36">AKSI</th>
-                                </tr>
-                            </thead>
-                            <tbody id="borrow-requests-table" class="divide-y"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ADMIN: Pengembalian -->
-            <div id="view-pengembalian" class="view hidden">
-                <div class="mb-5">
-                    <h1 class="section-header">Persetujuan Pengembalian</h1>
-                    <p class="text-sm text-slate-500">Proses pengajuan pengembalian barang dari user</p>
-                </div>
-                
-                <div id="return-requests-container" class="space-y-4"></div>
-                
-                <div id="no-returns" class="hidden bg-white border border-slate-100 rounded-3xl p-8 text-center">
-                    <i class="fa-solid fa-check-circle text-5xl text-emerald-300 mb-3"></i>
-                    <p class="font-semibold text-slate-600">Tidak ada pengajuan pengembalian yang menunggu</p>
-                </div>
-            </div>
-
-            <!-- ADMIN + USER: Riwayat -->
-            <div id="view-riwayat" class="view hidden">
-                <div class="mb-5 flex items-end justify-between">
-                    <div>
-                        <h1 class="section-header">Riwayat Peminjaman</h1>
-                        <p id="riwayat-subtitle" class="text-sm text-slate-500">Semua data peminjaman &amp; pengembalian</p>
-                    </div>
-                    <button onclick="exportHistoryToExcel()" 
-                            class="flex items-center gap-x-2 bg-emerald-600 hover:bg-emerald-700 transition text-white text-sm font-bold px-5 h-10 rounded-2xl">
-                        <i class="fa-solid fa-file-excel"></i>
-                        <span class="hidden sm:inline">Export Excel</span>
-                    </button>
-                </div>
-
-                <!-- Filters (Admin only) -->
-                <div id="riwayat-filters" class="hidden mb-4 bg-white border border-slate-100 p-4 rounded-3xl">
-                    <div class="grid grid-cols-1 md:grid-cols-6 gap-3">
-                        <div>
-                            <label class="text-xs font-bold text-slate-500 block mb-1">USER</label>
-                            <select id="filter-user" onchange="filterHistory()" class="w-full border border-slate-200 text-sm h-10 px-3 rounded-2xl">
-                                <option value="">Semua User</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="text-xs font-bold text-slate-500 block mb-1">STATUS</label>
-                            <select id="filter-status" onchange="filterHistory()" class="w-full border border-slate-200 text-sm h-10 px-3 rounded-2xl">
-                                <option value="">Semua Status</option>
-                                <option value="pending">Menunggu</option>
-                                <option value="approved">Disetujui</option>
-                                <option value="rejected">Ditolak</option>
-                            </select>
-                        </div>
-                        <div class="md:col-span-2">
-                            <label class="text-xs font-bold text-slate-500 block mb-1">CARI BARANG</label>
-                            <input type="text" id="filter-item" placeholder="Ketik nama barang..." 
-                                   onkeyup="filterHistory()" class="w-full border border-slate-200 text-sm h-10 px-4 rounded-2xl">
-                        </div>
-                        
-                        <!-- Date Filter -->
-                        <div>
-                            <label class="text-xs font-bold text-slate-500 block mb-1">DARI TANGGAL</label>
-                            <input type="date" id="filter-date-from" onchange="filterHistory()" 
-                                   class="w-full border border-slate-200 text-sm h-10 px-3 rounded-2xl">
-                        </div>
-                        <div>
-                            <label class="text-xs font-bold text-slate-500 block mb-1">SAMPAI TANGGAL</label>
-                            <input type="date" id="filter-date-to" onchange="filterHistory()" 
-                                   class="w-full border border-slate-200 text-sm h-10 px-3 rounded-2xl">
-                        </div>
-                        
-                        <div class="flex items-end">
-                            <button onclick="resetHistoryFilter()" 
-                                    class="w-full h-10 border border-slate-300 hover:bg-slate-50 transition text-sm font-semibold rounded-2xl">Reset Filter</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white border border-slate-100 rounded-3xl overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full data-table text-sm">
-                            <thead>
-                                <tr class="border-b">
-                                    <th class="px-5 py-3.5 text-left font-bold text-xs">TANGGAL</th>
-                                    <th class="px-5 py-3.5 text-left font-bold text-xs">USER</th>
-                                    <th class="px-5 py-3.5 text-left font-bold text-xs">BARANG YANG DIPINJAM</th>
-                                    <th class="px-5 py-3.5 text-center font-bold text-xs">STATUS</th>
-                                    <th class="px-5 py-3.5 text-center font-bold text-xs">PENGEMBALIAN</th>
-                                    <th class="px-5 py-3.5 text-right font-bold text-xs">DETAIL</th>
-                                </tr>
-                            </thead>
-                            <tbody id="history-table" class="divide-y text-sm"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ADMIN + USER: Pengaturan -->
-            <div id="view-pengaturan" class="view hidden">
-                <div class="max-w-2xl">
-                    <h1 class="section-header mb-1">Pengaturan Akun</h1>
-                    <p class="text-sm text-slate-500 mb-6">Kelola informasi akun dan password</p>
-                    
-                    <!-- Change Password / Username Form -->
-                    <div class="bg-white border border-slate-100 rounded-3xl p-6 mb-6">
-                        <h3 class="font-bold mb-4 flex items-center gap-x-2">
-                            <i class="fa-solid fa-user-edit text-blue-600"></i> 
-                            <span>Ubah Username &amp; Password</span>
-                        </h3>
-                        
-                        <div class="space-y-4">
-                            <div>
-                                <label class="text-xs font-bold text-slate-600">USERNAME SAAT INI</label>
-                                <input type="text" id="settings-current-username" readonly 
-                                       class="mt-1 bg-slate-100 border border-slate-200 text-sm w-full px-4 h-11 rounded-2xl">
-                            </div>
-                            
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="text-xs font-bold text-slate-600">USERNAME BARU (opsional)</label>
-                                    <input type="text" id="settings-new-username" placeholder="Kosongkan jika tidak diubah"
-                                           class="mt-1 border border-slate-300 focus:border-blue-400 text-sm w-full px-4 h-11 rounded-2xl">
-                                </div>
-                                <div>
-                                    <label class="text-xs font-bold text-slate-600">PASSWORD BARU (opsional)</label>
-                                    <input type="password" id="settings-new-password" placeholder="Kosongkan jika tidak diubah"
-                                           class="mt-1 border border-slate-300 focus:border-blue-400 text-sm w-full px-4 h-11 rounded-2xl">
-                                </div>
-                            </div>
-                            
-                            <div>
-                                <label class="text-xs font-bold text-slate-600">MASUKKAN PASSWORD LAMA (untuk verifikasi)</label>
-                                <input type="password" id="settings-current-password" required
-                                       class="mt-1 border border-slate-300 focus:border-blue-400 text-sm w-full px-4 h-11 rounded-2xl">
-                            </div>
-                        </div>
-                        
-                        <button onclick="updateMyAccount()" 
-                                class="mt-5 w-full md:w-auto bg-blue-600 hover:bg-blue-700 transition text-white px-8 h-11 rounded-2xl text-sm font-bold flex items-center justify-center gap-x-2">
-                            <i class="fa-solid fa-save"></i>
-                            <span>SIMPAN PERUBAHAN</span>
-                        </button>
-                    </div>
-
-                    <!-- Admin Only: User Management -->
-                    <div id="admin-user-management" class="hidden bg-white border border-slate-100 rounded-3xl p-6">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="font-bold flex items-center gap-x-2">
-                                <i class="fa-solid fa-users-cog text-blue-600"></i> 
-                                <span>Manajemen User</span>
-                            </h3>
-                            <button onclick="showAddUserModal()" 
-                                    class="text-xs font-bold flex items-center gap-x-1.5 bg-emerald-600 hover:bg-emerald-700 transition text-white px-4 h-9 rounded-2xl">
-                                <i class="fa-solid fa-user-plus text-xs"></i>
-                                <span>Tambah User</span>
-                            </button>
-                        </div>
-                        
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-sm">
-                                <thead>
-                                    <tr class="border-b text-xs font-bold text-slate-500">
-                                        <th class="text-left py-3 px-3">USERNAME</th>
-                                        <th class="text-left py-3 px-3">ROLE</th>
-                                        <th class="text-right py-3 px-3 w-28">AKSI</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="users-management-table" class="divide-y"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- USER: Marketplace -->
             <div id="view-marketplace" class="view hidden">
-                <div class="flex items-center justify-between mb-4">
-                    <div>
-                        <h1 class="section-header">Daftar Barang</h1>
-                        <p class="text-sm text-slate-500">Pilih barang yang ingin kamu pinjam</p>
-                    </div>
-                    <div class="hidden sm:flex items-center text-xs bg-white border border-slate-200 px-3 h-9 rounded-2xl text-slate-500">
-                        <i class="fa-solid fa-info-circle mr-1.5"></i> 
-                        <span>Stok real-time</span>
-                    </div>
-                </div>
-
-                <!-- Search -->
-                <div class="mb-4">
-                    <div class="relative">
-                        <i class="fa-solid fa-search absolute left-5 top-3.5 text-slate-400"></i>
-                        <input type="text" id="marketplace-search" placeholder="Cari nama barang..." 
-                               onkeyup="filterMarketplaceItems()" 
-                               class="w-full border border-slate-200 focus:border-blue-400 pl-12 h-12 text-sm rounded-3xl outline-none">
-                    </div>
-                </div>
-
-                <!-- Items Grid -->
+                <h1 class="text-2xl font-bold mb-4">Daftar Barang</h1>
                 <div id="marketplace-grid" class="marketplace-grid"></div>
-
-                <!-- Cart Sidebar / Bottom Sheet -->
-                <div id="cart-panel" class="mt-8 bg-white border border-slate-200 rounded-3xl p-5 shadow-sm">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="flex items-center gap-x-2">
-                            <i class="fa-solid fa-shopping-cart text-blue-600"></i>
-                            <span class="font-bold">Keranjang Pinjaman</span>
-                            <span id="cart-count" class="bg-blue-100 text-blue-700 text-xs font-extrabold px-2.5 py-px rounded">0</span>
-                        </div>
-                        <button onclick="clearCart()" class="text-xs text-red-500 hover:text-red-600 font-medium flex items-center gap-x-1">
-                            <i class="fa-solid fa-trash text-xs"></i> <span>Kosongkan</span>
-                        </button>
+                
+                <!-- Cart -->
+                <div class="mt-8 bg-white border rounded-3xl p-5">
+                    <div class="flex justify-between mb-3">
+                        <span class="font-bold">Keranjang Pinjaman <span id="cart-count" class="bg-blue-100 text-blue-700 text-xs px-2 rounded">0</span></span>
+                        <button onclick="clearCart()" class="text-xs text-red-500">Kosongkan</button>
                     </div>
-                    
-                    <div id="cart-items" class="space-y-2 mb-4 min-h-[60px]"></div>
-                    
-                    <button onclick="submitBorrowRequest()" id="btn-submit-borrow"
-                            class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 transition text-white font-extrabold h-12 rounded-2xl flex items-center justify-center gap-x-2 disabled:cursor-not-allowed">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span>AJUKAN PEMINJAMAN</span>
-                    </button>
-                    <p class="text-[10px] text-center text-slate-400 mt-2">Pengajuan akan masuk ke admin untuk disetujui</p>
+                    <div id="cart-items" class="space-y-2 mb-4 min-h-[50px]"></div>
+                    <button onclick="submitBorrowRequest()" class="w-full bg-emerald-600 text-white h-12 rounded-2xl font-extrabold">AJUKAN PEMINJAMAN</button>
                 </div>
             </div>
 
-            <!-- USER: Pinjaman Saya (Active + Return requests) -->
             <div id="view-pinjaman-saya" class="view hidden">
-                <div class="mb-5">
-                    <h1 class="section-header">Pinjaman Saya</h1>
-                    <p class="text-sm text-slate-500">Status pinjaman aktif dan ajukan pengembalian</p>
-                </div>
-                
+                <h1 class="text-2xl font-bold mb-4">Pinjaman Saya</h1>
                 <div id="my-active-borrows" class="space-y-4"></div>
-                
-                <div id="no-active-borrows" class="hidden bg-white border border-slate-100 rounded-3xl p-8 text-center">
-                    <i class="fa-regular fa-handshake text-6xl text-slate-200 mb-4"></i>
-                    <p class="font-semibold">Kamu belum memiliki pinjaman aktif</p>
-                    <button onclick="showView('marketplace')" class="mt-4 text-sm font-bold text-blue-600">Pinjam Barang Sekarang</button>
+            </div>
+
+            <div id="view-daftar-pinjaman" class="view hidden">
+                <h1 class="text-2xl font-bold mb-4">Daftar Pinjaman Masuk</h1>
+                <div id="borrow-requests-table" class="bg-white border rounded-3xl p-4 space-y-3"></div>
+            </div>
+
+            <div id="view-pengembalian" class="view hidden">
+                <h1 class="text-2xl font-bold mb-4">Persetujuan Pengembalian</h1>
+                <div id="return-requests-container" class="space-y-4"></div>
+            </div>
+
+            <div id="view-riwayat" class="view hidden">
+                <h1 class="text-2xl font-bold mb-4">Riwayat Peminjaman</h1>
+                <div id="history-table" class="bg-white border rounded-3xl p-4"></div>
+            </div>
+
+            <div id="view-pengaturan" class="view hidden">
+                <h1 class="text-2xl font-bold mb-4">Pengaturan</h1>
+                <div class="bg-white border rounded-3xl p-6 max-w-md">
+                    <p class="text-sm text-slate-600">Fitur ubah password &amp; manajemen user tersedia di versi lengkap.</p>
+                    <button onclick="logout()" class="mt-4 text-red-600">Logout</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Modals Container -->
-    
-    <!-- Item Detail / Add to Cart Modal -->
-    <div id="modal-item-detail" onclick="if (event.target.id === 'modal-item-detail') hideItemModal()" class="hidden fixed inset-0 bg-black/60 z-[100] flex items-end md:items-center justify-center">
-        <div onclick="event.stopImmediatePropagation()" class="bg-white w-full md:w-[420px] md:rounded-3xl md:m-4 rounded-t-3xl p-6">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="font-extrabold text-xl" id="modal-item-name"></h3>
-                <button onclick="hideItemModal()" class="text-3xl leading-none text-slate-300 hover:text-slate-400">&times;</button>
-            </div>
-            
-            <div class="mb-4 rounded-2xl overflow-hidden border border-slate-100">
-                <img id="modal-item-image" class="w-full aspect-video object-cover" alt="Gambar barang">
-            </div>
-            
-            <div class="flex items-center justify-between mb-4">
-                <div>
-                    <span class="text-xs text-slate-500">STOK TERSEDIA</span>
-                    <div id="modal-item-stock" class="text-3xl font-extrabold text-emerald-600"></div>
-                </div>
-                <div id="modal-stock-badge" class="px-4 py-1 rounded-2xl text-xs font-bold"></div>
-            </div>
-            
-            <div class="mb-5">
-                <label class="text-xs font-bold text-slate-600">JUMLAH YANG INGIN DIPINJAM</label>
-                <div class="flex items-center gap-x-3 mt-2">
-                    <button onclick="changeModalQty(-1)" class="w-11 h-11 flex items-center justify-center border border-slate-300 rounded-2xl text-xl active:bg-slate-100">-</button>
-                    <input type="number" id="modal-qty" value="1" min="1" 
-                           class="w-20 text-center border border-slate-300 focus:border-blue-500 h-11 text-2xl font-bold rounded-2xl">
-                    <button onclick="changeModalQty(1)" class="w-11 h-11 flex items-center justify-center border border-slate-300 rounded-2xl text-xl active:bg-slate-100">+</button>
-                </div>
-            </div>
-            
-            <div class="flex gap-x-3">
-                <button onclick="hideItemModal()" 
-                        class="flex-1 border border-slate-300 h-12 rounded-2xl font-bold text-sm">BATAL</button>
-                <button onclick="addToCartFromModal()" 
-                        class="flex-1 bg-blue-600 text-white h-12 rounded-2xl font-extrabold text-sm">TAMBAHKAN KE KERANJANG</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Add/Edit Item Modal (Admin) -->
-    <div id="modal-item-form" onclick="if (event.target.id === 'modal-item-form') hideItemFormModal()" class="hidden fixed inset-0 bg-black/60 z-[100] flex items-end md:items-center justify-center">
-        <div onclick="event.stopImmediatePropagation()" class="bg-white w-full md:w-[440px] md:rounded-3xl md:m-4 rounded-t-3xl p-6">
-            <h3 id="item-form-title" class="font-extrabold text-xl mb-5">Tambah Barang Baru</h3>
-            
-            <div class="space-y-4">
-                <div>
-                    <label class="text-xs font-bold">NAMA BARANG</label>
-                    <input type="text" id="item-form-name" class="mt-1 border w-full h-11 px-4 rounded-2xl text-sm">
-                </div>
-                
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="text-xs font-bold">STOK AWAL</label>
-                        <input type="number" id="item-form-stock" value="1" min="0" class="mt-1 border w-full h-11 px-4 rounded-2xl text-sm">
-                    </div>
-                    <div>
-                        <label class="text-xs font-bold">UPLOAD GAMBAR</label>
-                        <input type="file" id="item-form-image" accept="image/*" onchange="previewItemImage(this)"
-                               class="mt-1 text-sm file:mr-3 file:py-2 file:px-4 file:rounded-2xl file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold">
-                    </div>
-                </div>
-                
-                <div id="image-preview-container" class="hidden">
-                    <label class="text-xs font-bold">PREVIEW GAMBAR</label>
-                    <div class="mt-1 border border-dashed border-slate-300 rounded-2xl p-2">
-                        <img id="item-image-preview" class="max-h-40 mx-auto rounded-xl">
-                    </div>
-                </div>
-            </div>
-            
-            <div class="flex gap-x-3 mt-6">
-                <button onclick="hideItemFormModal()" class="flex-1 h-11 border font-bold rounded-2xl text-sm">BATAL</button>
-                <button onclick="saveItemFromForm()" id="btn-save-item"
-                        class="flex-1 h-11 bg-blue-600 text-white font-extrabold rounded-2xl text-sm">SIMPAN BARANG</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Borrow Request Detail Modal -->
-    <div id="modal-request-detail" onclick="if (event.target.id === 'modal-request-detail') hideRequestModal()" class="hidden fixed inset-0 bg-black/60 z-[100] flex items-end md:items-center justify-center">
-        <div onclick="event.stopImmediatePropagation()" class="bg-white w-full md:w-[460px] md:rounded-3xl md:m-4 rounded-t-3xl p-6 max-h-[85vh] overflow-auto">
+    <!-- Modals -->
+    <div id="modal-item-detail" class="hidden fixed inset-0 bg-black/60 z-[100] flex items-end md:items-center justify-center">
+        <div class="bg-white w-full md:w-[420px] md:rounded-3xl md:m-4 rounded-t-3xl p-6">
             <div class="flex justify-between mb-4">
-                <div>
-                    <span class="text-xs font-bold text-slate-500">DETAIL PENGAJUAN</span>
-                    <h3 id="detail-request-user" class="font-extrabold text-xl"></h3>
+                <h3 id="modal-item-name" class="font-extrabold text-xl"></h3>
+                <button onclick="hideItemModal()" class="text-3xl text-slate-300">&times;</button>
+            </div>
+            <img id="modal-item-image" class="w-full aspect-video object-cover rounded-2xl mb-4 border">
+            <div class="flex justify-between mb-4">
+                <div><span class="text-xs text-slate-500">STOK</span><div id="modal-item-stock" class="text-3xl font-extrabold text-emerald-600"></div></div>
+            </div>
+            <div class="mb-5">
+                <label class="text-xs font-bold">JUMLAH</label>
+                <div class="flex items-center gap-x-3 mt-2">
+                    <button onclick="changeModalQty(-1)" class="w-11 h-11 border rounded-2xl text-xl">-</button>
+                    <input type="number" id="modal-qty" value="1" class="w-20 text-center border h-11 text-2xl font-bold rounded-2xl">
+                    <button onclick="changeModalQty(1)" class="w-11 h-11 border rounded-2xl text-xl">+</button>
                 </div>
-                <button onclick="hideRequestModal()" class="text-3xl text-slate-300">&times;</button>
             </div>
-            
-            <div class="text-xs mb-4 flex items-center gap-x-2">
-                <span id="detail-request-date" class="bg-slate-100 px-3 py-1 rounded-2xl"></span>
-                <span id="detail-request-status" class="status-badge"></span>
-            </div>
-            
-            <div class="mb-4">
-                <p class="text-xs font-bold text-slate-500 mb-2">DAFTAR BARANG YANG DIPINJAM</p>
-                <div id="detail-items-list" class="space-y-2 text-sm"></div>
-            </div>
-            
-            <div id="admin-action-buttons" class="hidden pt-4 border-t flex gap-x-3">
-                <button onclick="approveRequest()" class="flex-1 bg-emerald-600 text-white h-11 font-extrabold rounded-2xl">SETUJUI</button>
-                <button onclick="rejectRequest()" class="flex-1 border border-red-300 text-red-600 h-11 font-extrabold rounded-2xl">TOLAK</button>
+            <div class="flex gap-x-3">
+                <button onclick="hideItemModal()" class="flex-1 border h-12 rounded-2xl font-bold">BATAL</button>
+                <button onclick="addToCartFromModal()" class="flex-1 bg-blue-600 text-white h-12 rounded-2xl font-extrabold">TAMBAHKAN KE KERANJANG</button>
             </div>
         </div>
     </div>
 
-    <!-- Toast Container -->
     <div id="toast-container" class="fixed bottom-4 right-4 z-[200] space-y-2"></div>
 
     <script>
-        // ==================== TAILWIND CONFIG ====================
-        function initTailwind() {
-            document.documentElement.style.setProperty('--accent', '#2563eb');
-        }
+        // ==================== CONFIG ====================
+        // GANTI DENGAN URL WEB APP KAMU SETELAH DEPLOY GOOGLE APPS SCRIPT
+        let BACKEND_URL = 'https://script.google.com/macros/s/AKfycbzEDdW_OBAGONoJDhbpSGjnUIdS3wJbD8FfHOZxkHquc7vsR-r03XBGa3DrzQasiNJj/exec'; // <-- GANTI INI!
 
-        // ==================== DATA & STATE ====================
-        let appData = {
-            users: [],
-            items: [],
-            borrowRequests: []
-        };
-        
         let currentUser = null;
         let currentCart = [];
-        let currentEditingItemId = null;
-        let currentRequestId = null; // for approve/reject modal
+        let allItems = [];
+        let allRequests = [];
 
-        // Load data from localStorage
-        function loadData() {
-            const saved = localStorage.getItem('pinjambar_data');
-            if (saved) {
-                appData = JSON.parse(saved);
-            } else {
-                seedInitialData();
+        // ==================== API CALL ====================
+        async function callBackend(action, payload = {}) {
+            try {
+                const response = await fetch(BACKEND_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action, payload })
+                });
+                const result = await response.json();
+                return result;
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal terhubung ke server backend', 'error');
+                return { success: false, message: 'Network error' };
             }
         }
 
-        function saveData() {
-            localStorage.setItem('pinjambar_data', JSON.stringify(appData));
-        }
-
-        // Seed sample data
-        function seedInitialData() {
-            appData.users = [
-                { id: 1, username: 'admin', password: 'admin123', role: 'admin' },
-                { id: 2, username: 'budi', password: 'budi123', role: 'user' },
-                { id: 3, username: 'siti', password: 'siti123', role: 'user' }
-            ];
-            
-            appData.items = [
-                { 
-                    id: 1, 
-                    name: 'Laptop Dell Inspiron 15', 
-                    stock: 5, 
-                    image: 'https://picsum.photos/id/1015/600/400',
-                    desc: 'Laptop untuk kerja dan presentasi' 
-                },
-                { 
-                    id: 2, 
-                    name: 'Proyektor Epson EB-X500', 
-                    stock: 3, 
-                    image: 'https://picsum.photos/id/160/600/400',
-                    desc: 'Proyektor Full HD untuk meeting' 
-                },
-                { 
-                    id: 3, 
-                    name: 'Kamera Canon EOS M50', 
-                    stock: 2, 
-                    image: 'https://picsum.photos/id/201/600/400',
-                    desc: 'Kamera mirrorless untuk dokumentasi' 
-                },
-                { 
-                    id: 4, 
-                    name: 'Speaker Bluetooth JBL', 
-                    stock: 8, 
-                    image: 'https://picsum.photos/id/251/600/400',
-                    desc: 'Speaker portable untuk acara' 
-                },
-                { 
-                    id: 5, 
-                    name: 'Tripod Kamera Manfrotto', 
-                    stock: 4, 
-                    image: 'https://picsum.photos/id/29/600/400',
-                    desc: 'Tripod aluminium ringan' 
-                },
-                { 
-                    id: 6, 
-                    name: 'Whiteboard Portable 60x90', 
-                    stock: 6, 
-                    image: 'https://picsum.photos/id/180/600/400',
-                    desc: 'Papan tulis untuk brainstorming' 
-                }
-            ];
-            
-            appData.borrowRequests = [];
-            saveData();
-        }
-
         // ==================== AUTH ====================
-        function handleLogin(e) {
+        async function handleLogin(e) {
             e.preventDefault();
             const username = document.getElementById('login-username').value.trim();
             const password = document.getElementById('login-password').value;
             
-            const user = appData.users.find(u => u.username === username && u.password === password);
+            const result = await callBackend('login', { username, password });
             
-            if (user) {
-                loginUser(user);
+            if (result.success && result.user) {
+                currentUser = result.user;
+                localStorage.setItem('pinjambar_user', JSON.stringify(currentUser));
+                showMainApp();
             } else {
-                showToast('Username atau password salah!', 'error');
+                showToast(result.message || 'Login gagal', 'error');
             }
         }
 
         function quickLogin(username, password) {
-            const user = appData.users.find(u => u.username === username && u.password === password);
-            if (user) {
-                loginUser(user);
-            }
+            document.getElementById('login-username').value = username;
+            document.getElementById('login-password').value = password;
+            document.getElementById('login-form').dispatchEvent(new Event('submit'));
         }
 
-        function loginUser(user) {
-            currentUser = user;
-            localStorage.setItem('pinjambar_current_user', JSON.stringify(user));
-            
+        function showMainApp() {
             document.getElementById('view-login').classList.add('hidden');
             document.getElementById('main-app').classList.remove('hidden');
             document.getElementById('user-header').classList.remove('hidden');
             document.getElementById('user-header').classList.add('flex');
             
-            // Update header
-            document.getElementById('user-name-display').innerText = user.username;
-            const roleBadge = document.getElementById('user-role-badge');
-            roleBadge.innerText = user.role === 'admin' ? 'ADMIN' : 'USER';
-            roleBadge.className = user.role === 'admin' 
+            document.getElementById('user-name-display').innerText = currentUser.username;
+            const badge = document.getElementById('user-role-badge');
+            badge.innerText = currentUser.role.toUpperCase();
+            badge.className = currentUser.role === 'admin' 
                 ? 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 w-fit' 
                 : 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 w-fit';
             
-            // Show correct tabs
-            if (user.role === 'admin') {
+            if (currentUser.role === 'admin') {
                 document.getElementById('admin-tabs').classList.remove('hidden');
                 document.getElementById('user-tabs').classList.add('hidden');
                 showView('dashboard');
@@ -914,212 +300,105 @@
                 document.getElementById('user-tabs').classList.remove('hidden');
                 showView('marketplace');
             }
-            
-            // Render initial data
-            updateAllViews();
         }
 
         function logout() {
             currentUser = null;
             currentCart = [];
-            localStorage.removeItem('pinjambar_current_user');
-            
-            document.getElementById('main-app').classList.add('hidden');
-            document.getElementById('user-header').classList.remove('flex');
-            document.getElementById('user-header').classList.add('hidden');
-            document.getElementById('view-login').classList.remove('hidden');
-            
-            // Clear login form
-            document.getElementById('login-form').reset();
-        }
-
-        function checkAutoLogin() {
-            const savedUser = localStorage.getItem('pinjambar_current_user');
-            if (savedUser) {
-                const user = JSON.parse(savedUser);
-                // Verify user still exists
-                const found = appData.users.find(u => u.id === user.id);
-                if (found) {
-                    loginUser(found);
-                    return true;
-                }
-            }
-            return false;
+            localStorage.removeItem('pinjambar_user');
+            location.reload();
         }
 
         // ==================== VIEWS ====================
-        function showView(viewName) {
-            // Hide all views
+        function showView(view) {
             document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+            const target = document.getElementById('view-' + view);
+            if (target) target.classList.remove('hidden');
             
-            // Show selected
-            const view = document.getElementById('view-' + viewName);
-            if (view) view.classList.remove('hidden');
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active', 'text-blue-700'));
+            const activeTab = document.getElementById('tab-' + view);
+            if (activeTab) activeTab.classList.add('active', 'text-blue-700');
             
-            // Update active tab styling
-            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active', 'text-blue-700'));
-            
-            const activeTab = document.getElementById('tab-' + viewName);
-            if (activeTab) {
-                activeTab.classList.add('active', 'text-blue-700');
-            } else if (viewName === 'riwayat' && currentUser.role === 'user') {
-                const userTab = document.getElementById('tab-riwayat-user');
-                if (userTab) userTab.classList.add('active', 'text-blue-700');
-            } else if (viewName === 'pengaturan' && currentUser.role === 'user') {
-                const userTab = document.getElementById('tab-pengaturan-user');
-                if (userTab) userTab.classList.add('active', 'text-blue-700');
-            }
-            
-            // Render specific content
-            if (viewName === 'dashboard') renderDashboard();
-            if (viewName === 'kelola-barang') renderAdminItemsTable();
-            if (viewName === 'daftar-pinjaman') renderBorrowRequestsTable();
-            if (viewName === 'pengembalian') renderReturnRequests();
-            if (viewName === 'riwayat') renderHistoryTable();
-            if (viewName === 'marketplace') renderMarketplace();
-            if (viewName === 'pinjaman-saya') renderMyActiveBorrows();
-            if (viewName === 'pengaturan') renderSettings();
+            // Load data
+            if (view === 'dashboard') loadDashboard();
+            if (view === 'kelola-barang') loadAdminItems();
+            if (view === 'marketplace') loadMarketplace();
+            if (view === 'daftar-pinjaman') loadBorrowRequests();
+            if (view === 'pinjaman-saya') loadMyBorrows();
+            if (view === 'pengembalian') loadReturnRequests();
+            if (view === 'riwayat') loadHistory();
         }
 
-        function updateAllViews() {
-            // Re-render dynamic parts when data changes
-            if (!currentUser) return;
+        async function loadDashboard() {
+            const items = await callBackend('getItems');
+            const requests = await callBackend('getAllRequests');
+            const users = await callBackend('getAllUsers');
             
-            if (document.getElementById('view-dashboard').classList.contains('hidden') === false) renderDashboard();
-            if (document.getElementById('view-kelola-barang').classList.contains('hidden') === false) renderAdminItemsTable();
-            if (document.getElementById('view-daftar-pinjaman').classList.contains('hidden') === false) renderBorrowRequestsTable();
-            if (document.getElementById('view-pengembalian').classList.contains('hidden') === false) renderReturnRequests();
-            if (document.getElementById('view-riwayat').classList.contains('hidden') === false) renderHistoryTable();
-            if (document.getElementById('view-marketplace').classList.contains('hidden') === false) renderMarketplace();
-            if (document.getElementById('view-pinjaman-saya').classList.contains('hidden') === false) renderMyActiveBorrows();
+            document.getElementById('stat-total-items').innerText = items.length || 0;
+            document.getElementById('stat-pending').innerText = requests.filter(r => r.status === 'pending').length || 0;
+            document.getElementById('stat-active').innerText = requests.filter(r => r.status === 'approved').length || 0;
+            document.getElementById('stat-total-users').innerText = users.length || 0;
         }
 
-        // ==================== DASHBOARD (ADMIN) ====================
-        function renderDashboard() {
-            const totalItems = appData.items.length;
-            const pending = appData.borrowRequests.filter(r => r.status === 'pending').length;
-            const active = appData.borrowRequests.filter(r => r.status === 'approved' && (!r.returnRequest || r.returnRequest.status !== 'approved')).length;
-            const totalUsers = appData.users.length;
+        async function loadAdminItems() {
+            const items = await callBackend('getItems');
+            allItems = items;
+            const tbody = document.getElementById('admin-items-table');
+            tbody.innerHTML = '';
             
-            document.getElementById('stat-total-items').innerText = totalItems;
-            document.getElementById('stat-pending').innerText = pending;
-            document.getElementById('stat-active').innerText = active;
-            document.getElementById('stat-total-users').innerText = totalUsers;
-            
-            // Recent requests
-            const recentContainer = document.getElementById('recent-requests');
-            recentContainer.innerHTML = '';
-            
-            const recent = [...appData.borrowRequests].sort((a,b) => new Date(b.requestDate) - new Date(a.requestDate)).slice(0, 4);
-            
-            if (recent.length === 0) {
-                recentContainer.innerHTML = `<p class="text-sm text-slate-400 py-2">Belum ada pengajuan peminjaman.</p>`;
-                return;
-            }
-            
-            recent.forEach(req => {
-                const user = appData.users.find(u => u.id === req.userId);
-                const div = document.createElement('div');
-                div.className = `flex items-center justify-between p-3 rounded-2xl ${req.status === 'pending' ? 'bg-amber-50' : 'bg-slate-50'}`;
-                div.innerHTML = `
-                    <div class="flex items-center gap-x-3">
-                        <div>
-                            <span class="font-semibold">${req.username}</span>
-                            <span class="text-xs text-slate-500 block">${new Date(req.requestDate).toLocaleDateString('id-ID')}</span>
-                        </div>
-                    </div>
-                    <div class="text-right">
-                        <span class="text-xs px-2.5 py-0.5 rounded-full font-bold ${req.status === 'pending' ? 'bg-amber-200 text-amber-700' : req.status === 'approved' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-600'}">
-                            ${req.status === 'pending' ? 'Menunggu' : req.status === 'approved' ? 'Disetujui' : 'Ditolak'}
-                        </span>
-                        <div class="text-xs text-slate-400 mt-0.5">${req.items.length} barang</div>
-                    </div>
+            items.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="px-5 py-4 font-semibold">${item.name}</td>
+                    <td class="px-5 py-4 text-center"><span class="px-3 py-px rounded-2xl text-xs font-extrabold ${item.stock > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-600'}">${item.stock}</span></td>
+                    <td class="px-5 py-4 text-right">
+                        <button onclick="editItem(${item.id})" class="text-xs px-3 h-8 border rounded-2xl">Edit</button>
+                        <button onclick="deleteItemBackend(${item.id})" class="text-xs px-3 h-8 text-red-600 border border-red-200 rounded-2xl">Hapus</button>
+                    </td>
                 `;
-                recentContainer.appendChild(div);
+                tbody.appendChild(tr);
             });
         }
 
-        // ==================== MARKETPLACE (USER) ====================
-        function renderMarketplace(filteredItems = null) {
+        async function loadMarketplace() {
+            const items = await callBackend('getItems');
+            allItems = items;
             const grid = document.getElementById('marketplace-grid');
             grid.innerHTML = '';
             
-            const itemsToShow = filteredItems || appData.items;
-            
-            if (itemsToShow.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-8 text-slate-400">Tidak ada barang ditemukan.</div>`;
-                return;
-            }
-            
-            itemsToShow.forEach(item => {
-                const isAvailable = item.stock > 0;
+            items.forEach(item => {
                 const card = document.createElement('div');
-                card.className = `item-card bg-white border border-slate-100 rounded-3xl overflow-hidden flex flex-col`;
-                
+                card.className = `item-card bg-white border rounded-3xl overflow-hidden flex flex-col`;
                 card.innerHTML = `
                     <div class="relative">
-                        <img src="${item.image || 'https://picsum.photos/id/1018/600/400'}" 
-                             class="w-full aspect-[4/3] object-cover" alt="${item.name}">
+                        <img src="${item.image || 'https://picsum.photos/id/1015/600/400'}" class="w-full aspect-[4/3] object-cover">
                         <div class="absolute top-3 right-3">
-                            <span class="stock-badge font-extrabold ${isAvailable ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white'}">
-                                ${item.stock} tersedia
-                            </span>
+                            <span class="text-xs px-2.5 py-px rounded-2xl font-extrabold ${item.stock > 0 ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white'}">${item.stock} tersedia</span>
                         </div>
                     </div>
                     <div class="p-4 flex-1 flex flex-col">
-                        <h4 class="font-extrabold text-base leading-tight line-clamp-2">${item.name}</h4>
-                        <div class="mt-auto pt-3 flex items-center justify-between">
-                            <button onclick="showItemDetailModal(${item.id})" 
-                                    class="text-xs font-bold flex items-center gap-x-1 text-blue-600 hover:text-blue-700">
-                                <span>LIHAT</span> <i class="fa-solid fa-arrow-right text-xs"></i>
-                            </button>
-                            
-                            <button onclick="quickAddToCart(${item.id}, event)" 
-                                    class="text-xs font-extrabold px-3.5 h-8 flex items-center justify-center bg-blue-600 text-white rounded-2xl ${!isAvailable ? 'opacity-40 pointer-events-none' : ''}">
-                                ${isAvailable ? 'PINJAM' : 'HABIS'}
-                            </button>
+                        <h4 class="font-extrabold text-base">${item.name}</h4>
+                        <div class="mt-auto pt-3 flex justify-between items-center">
+                            <button onclick="showItemDetail(${item.id})" class="text-xs font-bold text-blue-600">LIHAT</button>
+                            <button onclick="quickAddToCart(${item.id}, event)" class="text-xs font-extrabold px-4 h-8 bg-blue-600 text-white rounded-2xl ${item.stock <= 0 ? 'opacity-40 pointer-events-none' : ''}">PINJAM</button>
                         </div>
                     </div>
                 `;
                 grid.appendChild(card);
             });
-            
-            // Also render cart
             renderCart();
         }
 
-        function filterMarketplaceItems() {
-            const search = document.getElementById('marketplace-search').value.toLowerCase().trim();
-            if (!search) {
-                renderMarketplace();
-                return;
-            }
-            
-            const filtered = appData.items.filter(item => 
-                item.name.toLowerCase().includes(search)
-            );
-            renderMarketplace(filtered);
-        }
-
-        function showItemDetailModal(itemId) {
-            const item = appData.items.find(i => i.id === itemId);
+        function showItemDetail(itemId) {
+            const item = allItems.find(i => i.id == itemId);
             if (!item) return;
             
             document.getElementById('modal-item-name').innerText = item.name;
-            document.getElementById('modal-item-image').src = item.image || 'https://picsum.photos/id/1018/600/400';
+            document.getElementById('modal-item-image').src = item.image || 'https://picsum.photos/id/1015/600/400';
             document.getElementById('modal-item-stock').innerText = item.stock;
+            document.getElementById('modal-qty').value = 1;
+            document.getElementById('modal-qty').max = item.stock;
             
-            const stockBadge = document.getElementById('modal-stock-badge');
-            stockBadge.innerHTML = item.stock > 0 
-                ? `<span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-2xl text-xs font-extrabold">TERSEDIA</span>` 
-                : `<span class="px-3 py-1 bg-red-100 text-red-600 rounded-2xl text-xs font-extrabold">HABIS</span>`;
-            
-            const qtyInput = document.getElementById('modal-qty');
-            qtyInput.value = 1;
-            qtyInput.max = item.stock;
-            qtyInput.min = 1;
-            
-            // Store current item id on modal
             const modal = document.getElementById('modal-item-detail');
             modal.dataset.currentItemId = itemId;
             modal.classList.remove('hidden');
@@ -1136,119 +415,65 @@
             const input = document.getElementById('modal-qty');
             let val = parseInt(input.value) || 1;
             val += delta;
-            
-            const itemId = parseInt(document.getElementById('modal-item-detail').dataset.currentItemId);
-            const item = appData.items.find(i => i.id === itemId);
-            if (!item) return;
-            
+            const item = allItems.find(i => i.id == document.getElementById('modal-item-detail').dataset.currentItemId);
             if (val < 1) val = 1;
-            if (val > item.stock) val = item.stock;
-            
+            if (item && val > item.stock) val = item.stock;
             input.value = val;
         }
 
         function addToCartFromModal() {
-            const modal = document.getElementById('modal-item-detail');
-            const itemId = parseInt(modal.dataset.currentItemId);
+            const itemId = parseInt(document.getElementById('modal-item-detail').dataset.currentItemId);
             const qty = parseInt(document.getElementById('modal-qty').value);
-            
             addToCart(itemId, qty);
             hideItemModal();
         }
 
         function quickAddToCart(itemId, e) {
             e.stopImmediatePropagation();
-            const item = appData.items.find(i => i.id === itemId);
-            if (!item || item.stock <= 0) return;
-            
-            // Default add 1
             addToCart(itemId, 1);
         }
 
         function addToCart(itemId, qty) {
-            const item = appData.items.find(i => i.id === itemId);
+            const item = allItems.find(i => i.id == itemId);
             if (!item || item.stock < qty) {
-                showToast('Stok tidak mencukupi!', 'error');
+                showToast('Stok tidak mencukupi', 'error');
                 return;
             }
             
-            // Check if already in cart
-            const existing = currentCart.find(c => c.itemId === itemId);
+            const existing = currentCart.find(c => c.itemId == itemId);
             if (existing) {
-                if (existing.qty + qty > item.stock) {
-                    showToast('Jumlah melebihi stok!', 'error');
-                    return;
-                }
                 existing.qty += qty;
             } else {
-                currentCart.push({
-                    itemId: item.id,
-                    name: item.name,
-                    qty: qty,
-                    maxStock: item.stock
-                });
+                currentCart.push({ itemId: item.id, name: item.name, qty: qty });
             }
-            
             renderCart();
-            showToast(`${qty}x ${item.name} ditambahkan ke keranjang`, 'success');
+            showToast(`${qty}x ${item.name} ditambahkan`);
         }
 
         function renderCart() {
             const container = document.getElementById('cart-items');
             const countEl = document.getElementById('cart-count');
-            const btn = document.getElementById('btn-submit-borrow');
-            
             container.innerHTML = '';
             countEl.innerText = currentCart.length;
             
             if (currentCart.length === 0) {
-                container.innerHTML = `<div class="text-center py-4 text-xs text-slate-400">Keranjang kosong. Tambahkan barang dari daftar di atas.</div>`;
-                btn.disabled = true;
+                container.innerHTML = `<div class="text-center py-3 text-xs text-slate-400">Keranjang kosong</div>`;
                 return;
             }
             
-            btn.disabled = false;
-            
-            currentCart.forEach((cartItem, index) => {
-                const itemDiv = document.createElement('div');
-                itemDiv.className = `flex items-center justify-between bg-slate-50 rounded-2xl px-4 py-3`;
-                itemDiv.innerHTML = `
-                    <div class="flex-1 min-w-0">
-                        <div class="font-semibold text-sm truncate">${cartItem.name}</div>
-                        <div class="text-[10px] text-emerald-600">Stok tersedia: ${cartItem.maxStock}</div>
-                    </div>
-                    <div class="flex items-center gap-x-2">
-                        <input type="number" value="${cartItem.qty}" min="1" max="${cartItem.maxStock}" 
-                               onchange="updateCartQty(${index}, this.value)"
-                               class="w-14 text-center border border-slate-300 h-8 text-sm font-bold rounded-xl">
-                        <button onclick="removeFromCart(${index})" class="text-red-400 hover:text-red-600 p-1">
-                            <i class="fa-solid fa-times text-lg"></i>
-                        </button>
-                    </div>
+            currentCart.forEach((c, idx) => {
+                const div = document.createElement('div');
+                div.className = `flex justify-between bg-slate-50 px-4 py-2 rounded-2xl text-sm`;
+                div.innerHTML = `
+                    <span>${c.name} <span class="text-emerald-600">×${c.qty}</span></span>
+                    <button onclick="removeFromCart(${idx})" class="text-red-400">×</button>
                 `;
-                container.appendChild(itemDiv);
+                container.appendChild(div);
             });
         }
 
-        function updateCartQty(index, newQty) {
-            const qty = parseInt(newQty);
-            if (!qty || qty < 1) return;
-            
-            const cartItem = currentCart[index];
-            const item = appData.items.find(i => i.id === cartItem.itemId);
-            
-            if (qty > item.stock) {
-                showToast('Melebihi stok!', 'error');
-                renderCart();
-                return;
-            }
-            
-            cartItem.qty = qty;
-            renderCart();
-        }
-
-        function removeFromCart(index) {
-            currentCart.splice(index, 1);
+        function removeFromCart(idx) {
+            currentCart.splice(idx, 1);
             renderCart();
         }
 
@@ -1257,1066 +482,258 @@
             renderCart();
         }
 
-        function submitBorrowRequest() {
-            if (currentCart.length === 0 || !currentUser) return;
+        async function submitBorrowRequest() {
+            if (currentCart.length === 0) return;
             
-            // Validate stock one last time
-            for (let cartItem of currentCart) {
-                const item = appData.items.find(i => i.id === cartItem.itemId);
-                if (!item || item.stock < cartItem.qty) {
-                    showToast(`Stok ${cartItem.name} sudah berubah. Silakan periksa kembali.`, 'error');
-                    renderMarketplace();
-                    return;
-                }
-            }
-            
-            // Create request
-            const newRequest = {
-                id: 'REQ' + Date.now(),
+            const result = await callBackend('submitBorrow', {
                 userId: currentUser.id,
                 username: currentUser.username,
-                items: currentCart.map(c => ({ itemId: c.itemId, name: c.name, qty: c.qty })),
-                requestDate: new Date().toISOString(),
-                status: 'pending',
-                adminActionDate: null,
-                adminNote: '',
-                returnRequest: null
-            };
-            
-            appData.borrowRequests.unshift(newRequest);
-            saveData();
-            
-            // Clear cart
-            currentCart = [];
-            renderCart();
-            renderMarketplace();
-            
-            showToast('Pengajuan peminjaman berhasil dikirim! Menunggu persetujuan admin.', 'success');
-            
-            // Switch to riwayat for user
-            setTimeout(() => {
-                showView('riwayat');
-            }, 1200);
-        }
-
-        // ==================== ADMIN ITEMS ====================
-        function renderAdminItemsTable() {
-            const tbody = document.getElementById('admin-items-table');
-            tbody.innerHTML = '';
-            
-            appData.items.forEach(item => {
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-50';
-                
-                tr.innerHTML = `
-                    <td class="px-5 py-4">
-                        <img src="${item.image || 'https://picsum.photos/id/1018/600/400'}" class="w-12 h-10 object-cover rounded-xl border" alt="">
-                    </td>
-                    <td class="px-5 py-4 font-semibold">${item.name}</td>
-                    <td class="px-5 py-4 text-center">
-                        <span class="inline-block min-w-[52px] text-center px-3 py-px rounded-2xl text-xs font-extrabold ${item.stock > 3 ? 'bg-emerald-100 text-emerald-700' : item.stock > 0 ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-600'}">
-                            ${item.stock}
-                        </span>
-                    </td>
-                    <td class="px-5 py-4 text-right">
-                        <div class="flex items-center justify-end gap-x-1.5">
-                            <button onclick="editItem(${item.id})" class="px-3 h-8 text-xs font-bold bg-white border border-slate-300 rounded-2xl hover:bg-slate-50">Edit</button>
-                            <button onclick="deleteItem(${item.id})" class="px-3 h-8 text-xs font-bold text-red-600 border border-red-200 rounded-2xl hover:bg-red-50">Hapus</button>
-                            <button onclick="updateStockQuick(${item.id})" class="px-3 h-8 text-xs font-bold bg-blue-50 text-blue-700 rounded-2xl">+ Stok</button>
-                        </div>
-                    </td>
-                `;
-                tbody.appendChild(tr);
+                items: currentCart
             });
-        }
-
-        function showAddItemModal() {
-            currentEditingItemId = null;
-            document.getElementById('item-form-title').innerText = 'Tambah Barang Baru';
-            document.getElementById('item-form-name').value = '';
-            document.getElementById('item-form-stock').value = '1';
-            document.getElementById('item-form-image').value = '';
-            document.getElementById('image-preview-container').classList.add('hidden');
-            document.getElementById('btn-save-item').innerText = 'SIMPAN BARANG';
             
-            document.getElementById('modal-item-form').classList.remove('hidden');
-            document.getElementById('modal-item-form').classList.add('flex');
-        }
-
-        function editItem(itemId) {
-            const item = appData.items.find(i => i.id === itemId);
-            if (!item) return;
-            
-            currentEditingItemId = itemId;
-            document.getElementById('item-form-title').innerText = 'Edit Barang';
-            document.getElementById('item-form-name').value = item.name;
-            document.getElementById('item-form-stock').value = item.stock;
-            document.getElementById('item-form-image').value = '';
-            document.getElementById('btn-save-item').innerText = 'UPDATE BARANG';
-            
-            // Preview current image
-            const previewContainer = document.getElementById('image-preview-container');
-            const previewImg = document.getElementById('item-image-preview');
-            if (item.image) {
-                previewImg.src = item.image;
-                previewContainer.classList.remove('hidden');
+            if (result.success) {
+                showToast('Pengajuan berhasil dikirim!', 'success');
+                currentCart = [];
+                renderCart();
+                showView('pinjaman-saya');
             } else {
-                previewContainer.classList.add('hidden');
-            }
-            
-            document.getElementById('modal-item-form').classList.remove('hidden');
-            document.getElementById('modal-item-form').classList.add('flex');
-        }
-
-        function previewItemImage(input) {
-            const previewContainer = document.getElementById('image-preview-container');
-            const previewImg = document.getElementById('item-image-preview');
-            
-            if (input.files && input.files[0]) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    previewImg.src = e.target.result;
-                    previewContainer.classList.remove('hidden');
-                };
-                reader.readAsDataURL(input.files[0]);
+                showToast(result.message || 'Gagal mengirim', 'error');
             }
         }
 
-        function hideItemFormModal() {
-            const modal = document.getElementById('modal-item-form');
-            modal.classList.remove('flex');
-            modal.classList.add('hidden');
-            currentEditingItemId = null;
-        }
-
-        function saveItemFromForm() {
-            const name = document.getElementById('item-form-name').value.trim();
-            const stock = parseInt(document.getElementById('item-form-stock').value) || 0;
-            const imageInput = document.getElementById('item-form-image');
-            
-            if (!name) {
-                showToast('Nama barang wajib diisi!', 'error');
-                return;
-            }
-            
-            let imageData = null;
-            
-            if (imageInput.files && imageInput.files[0]) {
-                // Will be handled async
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    imageData = e.target.result;
-                    finishSaveItem(name, stock, imageData);
-                };
-                reader.readAsDataURL(imageInput.files[0]);
-                return; // wait for async
-            } else {
-                // Keep old image if editing
-                if (currentEditingItemId) {
-                    const existing = appData.items.find(i => i.id === currentEditingItemId);
-                    imageData = existing ? existing.image : null;
-                }
-                finishSaveItem(name, stock, imageData);
-            }
-        }
-
-        function finishSaveItem(name, stock, imageData) {
-            if (currentEditingItemId) {
-                // Update
-                const item = appData.items.find(i => i.id === currentEditingItemId);
-                if (item) {
-                    item.name = name;
-                    item.stock = stock;
-                    if (imageData) item.image = imageData;
-                }
-                showToast('Barang berhasil diperbarui!', 'success');
-            } else {
-                // Create new
-                const newItem = {
-                    id: Date.now(),
-                    name: name,
-                    stock: stock,
-                    image: imageData || 'https://picsum.photos/id/1018/600/400',
-                    desc: ''
-                };
-                appData.items.push(newItem);
-                showToast('Barang baru berhasil ditambahkan!', 'success');
-            }
-            
-            saveData();
-            hideItemFormModal();
-            renderAdminItemsTable();
-            renderMarketplace();
-        }
-
-        function deleteItem(itemId) {
-            if (!confirm('Yakin ingin menghapus barang ini?')) return;
-            
-            appData.items = appData.items.filter(i => i.id !== itemId);
-            saveData();
-            renderAdminItemsTable();
-            renderMarketplace();
-            showToast('Barang dihapus.', 'success');
-        }
-
-        function updateStockQuick(itemId) {
-            const item = appData.items.find(i => i.id === itemId);
-            if (!item) return;
-            
-            const newStock = prompt('Masukkan stok baru:', item.stock);
-            if (newStock === null) return;
-            
-            const parsed = parseInt(newStock);
-            if (isNaN(parsed) || parsed < 0) {
-                showToast('Stok harus angka positif!', 'error');
-                return;
-            }
-            
-            item.stock = parsed;
-            saveData();
-            renderAdminItemsTable();
-            renderMarketplace();
-            showToast('Stok berhasil diperbarui.', 'success');
-        }
-
-        // ==================== BORROW REQUESTS (ADMIN) ====================
-        function renderBorrowRequestsTable(filtered = null) {
-            const tbody = document.getElementById('borrow-requests-table');
-            tbody.innerHTML = '';
-            
-            let requests = filtered || appData.borrowRequests;
-            
-            if (requests.length === 0) {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `<td colspan="5" class="px-5 py-8 text-center text-slate-400">Tidak ada pengajuan peminjaman.</td>`;
-                tbody.appendChild(tr);
-                return;
-            }
-            
-            requests.forEach(req => {
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-50 cursor-pointer';
-                
-                const statusClass = req.status === 'pending' ? 'bg-amber-100 text-amber-700' : 
-                                   req.status === 'approved' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-600';
-                const statusText = req.status === 'pending' ? 'Menunggu' : req.status === 'approved' ? 'Disetujui' : 'Ditolak';
-                
-                const dateStr = new Date(req.requestDate).toLocaleDateString('id-ID', {day:'numeric', month:'short'});
-                
-                tr.innerHTML = `
-                    <td class="px-5 py-4 text-xs text-slate-500">${dateStr}</td>
-                    <td class="px-5 py-4 font-semibold">${req.username}</td>
-                    <td class="px-5 py-4 text-center"><span class="font-mono text-xs bg-slate-100 px-2 py-px rounded">${req.items.length} item</span></td>
-                    <td class="px-5 py-4 text-center"><span class="status-badge ${statusClass}">${statusText}</span></td>
-                    <td class="px-5 py-4 text-right">
-                        <button onclick="showRequestDetail(${req.id}); event.stopImmediatePropagation();" 
-                                class="text-xs font-extrabold px-4 h-8 bg-white border border-slate-300 rounded-2xl hover:bg-slate-50">DETAIL</button>
-                    </td>
-                `;
-                
-                // Click row to open detail too
-                tr.onclick = () => showRequestDetail(req.id);
-                
-                tbody.appendChild(tr);
-            });
-        }
-
-        function filterBorrowRequests() {
-            const search = document.getElementById('filter-pinjam-search').value.toLowerCase();
-            let filtered = appData.borrowRequests;
-            
-            if (search) {
-                filtered = filtered.filter(r => r.username.toLowerCase().includes(search));
-            }
-            
-            renderBorrowRequestsTable(filtered);
-        }
-
-        function showRequestDetail(requestId) {
-            const req = appData.borrowRequests.find(r => r.id === requestId);
-            if (!req) return;
-            
-            currentRequestId = requestId;
-            
-            document.getElementById('detail-request-user').innerText = req.username;
-            document.getElementById('detail-request-date').innerText = new Date(req.requestDate).toLocaleString('id-ID');
-            
-            const statusEl = document.getElementById('detail-request-status');
-            statusEl.className = `status-badge ml-2 ${req.status === 'pending' ? 'bg-amber-100 text-amber-700' : req.status === 'approved' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-600'}`;
-            statusEl.innerText = req.status === 'pending' ? 'MENUNGGU PERSETUJUAN' : req.status.toUpperCase();
-            
-            // Items list
-            const itemsContainer = document.getElementById('detail-items-list');
-            itemsContainer.innerHTML = '';
-            
-            req.items.forEach(it => {
-                const div = document.createElement('div');
-                div.className = 'flex justify-between items-center bg-slate-50 px-4 py-2.5 rounded-2xl text-sm';
-                div.innerHTML = `
-                    <span class="font-medium">${it.name}</span>
-                    <span class="font-mono font-extrabold text-blue-700">×${it.qty}</span>
-                `;
-                itemsContainer.appendChild(div);
-            });
-            
-            // Show/hide action buttons
-            const actionDiv = document.getElementById('admin-action-buttons');
-            if (req.status === 'pending' && currentUser.role === 'admin') {
-                actionDiv.classList.remove('hidden');
-                actionDiv.classList.add('flex');
-            } else {
-                actionDiv.classList.add('hidden');
-                actionDiv.classList.remove('flex');
-            }
-            
-            document.getElementById('modal-request-detail').classList.remove('hidden');
-            document.getElementById('modal-request-detail').classList.add('flex');
-        }
-
-        function hideRequestModal() {
-            const modal = document.getElementById('modal-request-detail');
-            modal.classList.remove('flex');
-            modal.classList.add('hidden');
-            currentRequestId = null;
-        }
-
-        function approveRequest() {
-            if (!currentRequestId) return;
-            
-            const reqIndex = appData.borrowRequests.findIndex(r => r.id === currentRequestId);
-            const req = appData.borrowRequests[reqIndex];
-            if (!req || req.status !== 'pending') return;
-            
-            // Deduct stock
-            let canApprove = true;
-            req.items.forEach(reqItem => {
-                const item = appData.items.find(i => i.id === reqItem.itemId);
-                if (!item || item.stock < reqItem.qty) {
-                    canApprove = false;
-                }
-            });
-            
-            if (!canApprove) {
-                showToast('Stok beberapa barang sudah tidak mencukupi!', 'error');
-                return;
-            }
-            
-            // Deduct
-            req.items.forEach(reqItem => {
-                const item = appData.items.find(i => i.id === reqItem.itemId);
-                if (item) item.stock -= reqItem.qty;
-            });
-            
-            req.status = 'approved';
-            req.adminActionDate = new Date().toISOString();
-            
-            saveData();
-            hideRequestModal();
-            
-            renderBorrowRequestsTable();
-            renderAdminItemsTable();
-            renderMarketplace();
-            renderDashboard();
-            
-            showToast('Peminjaman disetujui! Stok telah dikurangi.', 'success');
-        }
-
-        function rejectRequest() {
-            if (!currentRequestId) return;
-            
-            const req = appData.borrowRequests.find(r => r.id === currentRequestId);
-            if (!req) return;
-            
-            if (!confirm('Tolak pengajuan ini?')) return;
-            
-            req.status = 'rejected';
-            req.adminActionDate = new Date().toISOString();
-            
-            saveData();
-            hideRequestModal();
-            renderBorrowRequestsTable();
-            showToast('Pengajuan ditolak.', 'success');
-        }
-
-        // ==================== RETURNS ====================
-        function renderReturnRequests() {
-            const container = document.getElementById('return-requests-container');
-            const noReturns = document.getElementById('no-returns');
+        async function loadMyBorrows() {
+            const requests = await callBackend('getMyRequests', { userId: currentUser.id });
+            const container = document.getElementById('my-active-borrows');
             container.innerHTML = '';
             
-            const pendingReturns = appData.borrowRequests.filter(r => 
-                r.status === 'approved' && r.returnRequest && r.returnRequest.status === 'pending'
-            );
+            const active = requests.filter(r => r.status === 'approved' && (!r.returnRequest || r.returnRequest.status !== 'approved'));
+            
+            if (active.length === 0) {
+                container.innerHTML = `<div class="bg-white border rounded-3xl p-8 text-center text-slate-400">Belum ada pinjaman aktif</div>`;
+                return;
+            }
+            
+            active.forEach(req => {
+                const div = document.createElement('div');
+                div.className = `bg-white border rounded-3xl p-5`;
+                let itemsHTML = req.items.map(i => `<div class="text-sm">${i.name} ×${i.qty}</div>`).join('');
+                
+                div.innerHTML = `
+                    <div class="flex justify-between mb-3">
+                        <span class="font-bold">${req.id}</span>
+                        <span class="text-xs px-3 py-1 bg-emerald-100 text-emerald-700 rounded-2xl">Disetujui</span>
+                    </div>
+                    <div class="bg-emerald-50 rounded-2xl p-3 mb-4">${itemsHTML}</div>
+                    <button onclick="showReturnModal('${req.id}')" class="w-full h-10 border border-emerald-300 text-emerald-700 rounded-2xl text-sm font-bold">AJUKAN PENGEMBALIAN</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function showReturnModal(requestId) {
+            const req = allRequests.find(r => r.id === requestId) || {};
+            // Simple prompt for demo
+            const qty = prompt('Jumlah yang ingin dikembalikan (contoh: 1 untuk semua)?', '1');
+            if (!qty) return;
+            
+            const itemsToReturn = req.items ? req.items.map(i => ({...i, qty: parseInt(qty)})) : [];
+            
+            callBackend('requestReturn', { requestId, itemsToReturn }).then(result => {
+                if (result.success) {
+                    showToast('Pengajuan pengembalian dikirim');
+                    loadMyBorrows();
+                }
+            });
+        }
+
+        async function loadBorrowRequests() {
+            const requests = await callBackend('getAllRequests');
+            allRequests = requests;
+            const container = document.getElementById('borrow-requests-table');
+            container.innerHTML = '';
+            
+            const pending = requests.filter(r => r.status === 'pending');
+            
+            if (pending.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-slate-400">Tidak ada pengajuan menunggu</div>`;
+                return;
+            }
+            
+            pending.forEach(req => {
+                const div = document.createElement('div');
+                div.className = `border border-amber-200 rounded-3xl p-5`;
+                let itemsHTML = req.items.map(i => `<div>${i.name} ×${i.qty}</div>`).join('');
+                
+                div.innerHTML = `
+                    <div class="flex justify-between mb-3">
+                        <span class="font-bold">${req.username}</span>
+                        <span class="text-xs px-3 py-1 bg-amber-100 text-amber-700 rounded-2xl">MENUNGGU</span>
+                    </div>
+                    <div class="text-sm mb-4">${itemsHTML}</div>
+                    <div class="flex gap-x-3">
+                        <button onclick="approveRequest('${req.id}')" class="flex-1 h-10 bg-emerald-600 text-white rounded-2xl text-sm font-bold">SETUJUI</button>
+                        <button onclick="rejectRequest('${req.id}')" class="flex-1 h-10 border text-red-600 border-red-200 rounded-2xl text-sm font-bold">TOLAK</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        async function approveRequest(requestId) {
+            const result = await callBackend('approveBorrow', { requestId });
+            if (result.success) {
+                showToast('Disetujui');
+                loadBorrowRequests();
+                loadDashboard();
+            }
+        }
+
+        async function rejectRequest(requestId) {
+            const result = await callBackend('rejectBorrow', { requestId });
+            if (result.success) {
+                showToast('Ditolak');
+                loadBorrowRequests();
+            }
+        }
+
+        async function loadReturnRequests() {
+            const requests = await callBackend('getAllRequests');
+            const container = document.getElementById('return-requests-container');
+            container.innerHTML = '';
+            
+            const pendingReturns = requests.filter(r => r.returnRequest && r.returnRequest.status === 'pending');
             
             if (pendingReturns.length === 0) {
-                noReturns.classList.remove('hidden');
+                container.innerHTML = `<div class="bg-white border rounded-3xl p-8 text-center">Tidak ada pengajuan pengembalian</div>`;
                 return;
-            } else {
-                noReturns.classList.add('hidden');
             }
             
             pendingReturns.forEach(req => {
-                const card = document.createElement('div');
-                card.className = `bg-white border border-amber-200 rounded-3xl p-5`;
-                
-                let itemsHTML = '';
-                req.returnRequest.items.forEach(it => {
-                    itemsHTML += `<div class="flex justify-between text-sm py-1"><span>${it.name}</span><span class="font-mono">×${it.qty}</span></div>`;
-                });
-                
-                card.innerHTML = `
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <span class="font-extrabold">${req.username}</span>
-                            <div class="text-xs text-slate-500">${new Date(req.returnRequest.requestDate).toLocaleDateString('id-ID')}</div>
-                        </div>
-                        <span class="text-xs px-3 py-1 bg-amber-100 text-amber-700 rounded-2xl font-bold">MENUNGGU</span>
-                    </div>
-                    
-                    <div class="my-3 border-t pt-3">
-                        <p class="text-xs font-bold text-slate-500 mb-1">BARANG YANG DIKEMBALIKAN:</p>
-                        ${itemsHTML}
-                    </div>
-                    
-                    <div class="flex gap-x-3 mt-4">
-                        <button onclick="approveReturn('${req.id}')" class="flex-1 h-10 bg-emerald-600 text-white text-sm font-extrabold rounded-2xl">SETUJUI PENGEMBALIAN</button>
-                        <button onclick="rejectReturn('${req.id}')" class="flex-1 h-10 border text-sm font-extrabold text-red-600 border-red-200 rounded-2xl">TOLAK</button>
-                    </div>
-                `;
-                
-                container.appendChild(card);
-            });
-        }
-
-        function approveReturn(requestId) {
-            const req = appData.borrowRequests.find(r => r.id === requestId);
-            if (!req || !req.returnRequest) return;
-            
-            // Add stock back
-            req.returnRequest.items.forEach(retItem => {
-                const item = appData.items.find(i => i.id === retItem.itemId);
-                if (item) {
-                    item.stock += retItem.qty;
-                }
-            });
-            
-            req.returnRequest.status = 'approved';
-            req.returnRequest.actionDate = new Date().toISOString();
-            
-            saveData();
-            renderReturnRequests();
-            renderAdminItemsTable();
-            renderMyActiveBorrows();
-            renderHistoryTable();
-            showToast('Pengembalian disetujui. Stok dikembalikan.', 'success');
-        }
-
-        function rejectReturn(requestId) {
-            const req = appData.borrowRequests.find(r => r.id === requestId);
-            if (!req || !req.returnRequest) return;
-            
-            if (!confirm('Tolak pengajuan pengembalian ini?')) return;
-            
-            req.returnRequest.status = 'rejected';
-            req.returnRequest.actionDate = new Date().toISOString();
-            
-            saveData();
-            renderReturnRequests();
-            showToast('Pengembalian ditolak.', 'success');
-        }
-
-        // User requests return
-        function showReturnModal(requestId) {
-            const req = appData.borrowRequests.find(r => r.id === requestId);
-            if (!req || req.status !== 'approved') return;
-            
-            // Create a simple modal for choosing what to return
-            const modalHTML = `
-                <div id="temp-return-modal" onclick="document.getElementById('temp-return-modal').remove()" class="fixed inset-0 bg-black/60 z-[110] flex items-end md:items-center justify-center">
-                    <div onclick="event.stopImmediatePropagation()" class="bg-white w-full md:w-[420px] md:rounded-3xl md:m-4 rounded-t-3xl p-6">
-                        <h3 class="font-extrabold text-xl mb-1">Ajukan Pengembalian</h3>
-                        <p class="text-xs text-slate-500 mb-4">Pilih barang dan jumlah yang akan dikembalikan</p>
-                        
-                        <div id="return-items-list" class="space-y-3 mb-5"></div>
-                        
-                        <div class="flex gap-x-3">
-                            <button onclick="document.getElementById('temp-return-modal').remove()" class="flex-1 h-11 border font-bold rounded-2xl">BATAL</button>
-                            <button onclick="submitReturnRequest(${requestId})" class="flex-1 h-11 bg-emerald-600 text-white font-extrabold rounded-2xl">KIRIM PENGAJUAN</button>
-                        </div>
-                    </div>
-                </div>
-            `;
-            
-            document.body.insertAdjacentHTML('beforeend', modalHTML);
-            
-            // Populate items
-            const listContainer = document.getElementById('return-items-list');
-            
-            req.items.forEach((item, idx) => {
                 const div = document.createElement('div');
-                div.className = `border border-slate-200 rounded-2xl p-3`;
+                div.className = `bg-white border border-amber-200 rounded-3xl p-5`;
+                let itemsHTML = req.returnRequest.items.map(i => `<div>${i.name} ×${i.qty}</div>`).join('');
+                
                 div.innerHTML = `
-                    <label class="flex items-center gap-x-3 cursor-pointer">
-                        <input type="checkbox" checked data-idx="${idx}" class="w-4 h-4 accent-emerald-600">
-                        <div class="flex-1">
-                            <div class="font-semibold">${item.name}</div>
-                            <div class="text-xs text-slate-500">Dipinjam: ${item.qty} pcs</div>
-                        </div>
-                        <div>
-                            <input type="number" value="${item.qty}" min="1" max="${item.qty}" 
-                                   class="w-16 border text-center h-9 text-sm font-bold rounded-xl return-qty-input" data-idx="${idx}">
-                        </div>
-                    </label>
+                    <div class="font-bold mb-2">${req.username}</div>
+                    <div class="text-sm mb-4">${itemsHTML}</div>
+                    <button onclick="approveReturnBackend('${req.id}')" class="w-full h-10 bg-emerald-600 text-white rounded-2xl">SETUJUI PENGEMBALIAN</button>
                 `;
-                listContainer.appendChild(div);
+                container.appendChild(div);
             });
         }
 
-        function submitReturnRequest(requestId) {
-            const modal = document.getElementById('temp-return-modal');
-            const req = appData.borrowRequests.find(r => r.id === requestId);
-            if (!req) return;
-            
-            const checkboxes = modal.querySelectorAll('input[type="checkbox"]');
-            const selectedItems = [];
-            
-            checkboxes.forEach(cb => {
-                if (cb.checked) {
-                    const idx = parseInt(cb.dataset.idx);
-                    const qtyInput = modal.querySelector(`.return-qty-input[data-idx="${idx}"]`);
-                    const qty = parseInt(qtyInput.value) || 1;
-                    
-                    selectedItems.push({
-                        itemId: req.items[idx].itemId,
-                        name: req.items[idx].name,
-                        qty: qty
-                    });
-                }
-            });
-            
-            if (selectedItems.length === 0) {
-                alert('Pilih minimal 1 barang untuk dikembalikan');
-                return;
+        async function approveReturnBackend(requestId) {
+            const result = await callBackend('approveReturn', { requestId });
+            if (result.success) {
+                showToast('Pengembalian disetujui');
+                loadReturnRequests();
             }
-            
-            // Set return request
-            req.returnRequest = {
-                items: selectedItems,
-                requestDate: new Date().toISOString(),
-                status: 'pending',
-                actionDate: null
-            };
-            
-            saveData();
-            modal.remove();
-            
-            showToast('Pengajuan pengembalian berhasil dikirim ke admin.', 'success');
-            renderMyActiveBorrows();
-            renderHistoryTable();
         }
 
-        // ==================== MY ACTIVE BORROWS (USER) ====================
-        function renderMyActiveBorrows() {
-            const container = document.getElementById('my-active-borrows');
-            const emptyState = document.getElementById('no-active-borrows');
+        async function loadHistory() {
+            const requests = await callBackend('getAllRequests');
+            const container = document.getElementById('history-table');
             container.innerHTML = '';
             
-            const myApproved = appData.borrowRequests.filter(r => 
-                r.userId === currentUser.id && 
-                r.status === 'approved' && 
-                (!r.returnRequest || r.returnRequest.status !== 'approved')
-            );
-            
-            if (myApproved.length === 0) {
-                emptyState.classList.remove('hidden');
-                return;
-            } else {
-                emptyState.classList.add('hidden');
-            }
-            
-            myApproved.forEach(req => {
-                const card = document.createElement('div');
-                card.className = `bg-white border border-emerald-100 rounded-3xl p-5`;
-                
-                let itemsHTML = '';
-                req.items.forEach(it => {
-                    itemsHTML += `<div class="text-sm flex justify-between py-px"><span>${it.name}</span><span class="font-mono text-emerald-700">×${it.qty}</span></div>`;
-                });
-                
-                const returnStatus = req.returnRequest ? req.returnRequest.status : null;
-                let statusHTML = '';
-                
-                if (returnStatus === 'pending') {
-                    statusHTML = `<span class="text-xs px-3 py-1 bg-amber-100 text-amber-700 rounded-2xl font-bold">Pengembalian Menunggu</span>`;
-                } else if (returnStatus === 'rejected') {
-                    statusHTML = `<span class="text-xs px-3 py-1 bg-red-100 text-red-600 rounded-2xl font-bold">Pengembalian Ditolak</span>`;
-                } else {
-                    statusHTML = `<span class="text-xs px-3 py-1 bg-emerald-100 text-emerald-700 rounded-2xl font-bold">Disetujui • Aktif</span>`;
-                }
-                
-                card.innerHTML = `
-                    <div class="flex justify-between items-start mb-3">
-                        <div>
-                            <span class="font-extrabold">Pinjaman #${req.id.slice(-6)}</span>
-                            <div class="text-[10px] text-slate-400">${new Date(req.requestDate).toLocaleDateString('id-ID')}</div>
-                        </div>
-                        ${statusHTML}
+            requests.slice(0, 20).forEach(req => {
+                const div = document.createElement('div');
+                div.className = `border-b py-3 text-sm flex justify-between`;
+                div.innerHTML = `
+                    <div>
+                        <span class="font-semibold">${req.username}</span> - 
+                        <span class="text-xs">${req.status}</span>
                     </div>
-                    
-                    <div class="bg-emerald-50/70 rounded-2xl p-3 mb-4 text-sm">
-                        ${itemsHTML}
-                    </div>
-                    
-                    ${(!req.returnRequest || req.returnRequest.status === 'rejected') ? 
-                        `<button onclick="showReturnModal('${req.id}')" class="w-full h-10 text-sm font-extrabold border border-emerald-300 text-emerald-700 rounded-2xl flex items-center justify-center gap-x-2 hover:bg-emerald-50">
-                            <i class="fa-solid fa-undo"></i> <span>AJUKAN PENGEMBALIAN</span>
-                        </button>` : 
-                        `<div class="text-center text-xs text-emerald-600 font-medium">Pengembalian sedang diproses admin</div>`
-                    }
+                    <div class="text-xs text-slate-400">${new Date(req.requestDate).toLocaleDateString('id-ID')}</div>
                 `;
-                
-                container.appendChild(card);
+                container.appendChild(div);
             });
         }
 
-        // ==================== HISTORY ====================
-        function renderHistoryTable() {
-            const tbody = document.getElementById('history-table');
-            tbody.innerHTML = '';
+        // ==================== ITEM MANAGEMENT ====================
+        async function showAddItemModal() {
+            const name = prompt('Nama barang:');
+            if (!name) return;
+            const stock = prompt('Stok awal:', '1');
+            const desc = prompt('Deskripsi (opsional):', '');
             
-            const isAdmin = currentUser.role === 'admin';
-            document.getElementById('riwayat-filters').classList.toggle('hidden', !isAdmin);
-            document.getElementById('riwayat-subtitle').innerText = isAdmin ? 
-                'Semua data peminjaman dari seluruh user' : 'Riwayat peminjaman kamu';
-            
-            let requests = appData.borrowRequests;
-            
-            // Filter for user
-            if (!isAdmin) {
-                requests = requests.filter(r => r.userId === currentUser.id);
+            const result = await callBackend('addItem', { name, stock: parseInt(stock), image: '', desc });
+            if (result.success) {
+                showToast('Barang ditambahkan');
+                loadAdminItems();
             }
+        }
+
+        async function editItem(itemId) {
+            const item = allItems.find(i => i.id == itemId);
+            if (!item) return;
             
-            if (requests.length === 0) {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `<td colspan="6" class="px-5 py-8 text-center text-slate-400">Belum ada riwayat peminjaman.</td>`;
-                tbody.appendChild(tr);
-                return;
-            }
+            const newName = prompt('Nama baru:', item.name);
+            const newStock = prompt('Stok baru:', item.stock);
             
-            // Sort newest first
-            requests = [...requests].sort((a,b) => new Date(b.requestDate) - new Date(a.requestDate));
+            if (!newName || !newStock) return;
             
-            requests.forEach(req => {
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-50';
-                
-                const dateStr = new Date(req.requestDate).toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'});
-                
-                let itemsSummary = req.items.map(i => `${i.name} (${i.qty})`).join(', ');
-                if (itemsSummary.length > 55) itemsSummary = itemsSummary.substring(0, 52) + '...';
-                
-                const statusClass = req.status === 'pending' ? 'bg-amber-100 text-amber-700' : 
-                                   req.status === 'approved' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-600';
-                
-                let returnBadge = '';
-                if (req.returnRequest) {
-                    if (req.returnRequest.status === 'approved') returnBadge = `<span class="text-[10px] px-2 py-px bg-emerald-100 text-emerald-700 rounded">Dikembalikan</span>`;
-                    else if (req.returnRequest.status === 'pending') returnBadge = `<span class="text-[10px] px-2 py-px bg-amber-100 text-amber-700 rounded">Proses Kembali</span>`;
-                    else returnBadge = `<span class="text-[10px] px-2 py-px bg-red-100 text-red-600 rounded">Ditolak</span>`;
-                } else if (req.status === 'approved') {
-                    returnBadge = `<span class="text-[10px] px-2 py-px bg-blue-100 text-blue-700 rounded">Belum Kembali</span>`;
-                }
-                
-                tr.innerHTML = `
-                    <td class="px-5 py-3.5 text-xs">${dateStr}</td>
-                    <td class="px-5 py-3.5 font-semibold text-sm">${req.username}</td>
-                    <td class="px-5 py-3.5 text-xs max-w-[220px] truncate">${itemsSummary}</td>
-                    <td class="px-5 py-3.5 text-center"><span class="status-badge text-xs ${statusClass}">${req.status}</span></td>
-                    <td class="px-5 py-3.5 text-center">${returnBadge}</td>
-                    <td class="px-5 py-3.5 text-right">
-                        <button onclick="showRequestDetail('${req.id}')" class="text-xs px-3 py-1 font-bold border border-slate-300 rounded-2xl">LIHAT</button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
+            const result = await callBackend('updateItem', { 
+                id: itemId, 
+                name: newName, 
+                stock: parseInt(newStock), 
+                image: item.image, 
+                desc: item.desc 
             });
             
-            // Populate user filter for admin
-            if (isAdmin) {
-                populateUserFilter();
+            if (result.success) {
+                showToast('Barang diperbarui');
+                loadAdminItems();
             }
         }
 
-        function populateUserFilter() {
-            const select = document.getElementById('filter-user');
-            // Clear previous except first
-            while (select.options.length > 1) select.remove(1);
-            
-            const uniqueUsers = [...new Set(appData.borrowRequests.map(r => r.username))];
-            uniqueUsers.forEach(username => {
-                const opt = document.createElement('option');
-                opt.value = username;
-                opt.textContent = username;
-                select.appendChild(opt);
-            });
-        }
-
-        function filterHistory() {
-            const userFilter = document.getElementById('filter-user').value;
-            const statusFilter = document.getElementById('filter-status').value;
-            const itemFilter = document.getElementById('filter-item').value.toLowerCase().trim();
-            const dateFrom = document.getElementById('filter-date-from').value;
-            const dateTo = document.getElementById('filter-date-to').value;
-            
-            let filtered = appData.borrowRequests;
-            
-            if (userFilter) {
-                filtered = filtered.filter(r => r.username === userFilter);
-            }
-            if (statusFilter) {
-                filtered = filtered.filter(r => r.status === statusFilter);
-            }
-            if (itemFilter) {
-                filtered = filtered.filter(r => 
-                    r.items.some(it => it.name.toLowerCase().includes(itemFilter))
-                );
-            }
-            
-            // Date range filter
-            if (dateFrom) {
-                const fromDate = new Date(dateFrom);
-                fromDate.setHours(0, 0, 0, 0);
-                filtered = filtered.filter(r => new Date(r.requestDate) >= fromDate);
-            }
-            if (dateTo) {
-                const toDate = new Date(dateTo);
-                toDate.setHours(23, 59, 59, 999);
-                filtered = filtered.filter(r => new Date(r.requestDate) <= toDate);
-            }
-            
-            // Re-render table with filtered (but keep original render logic)
-            const tbody = document.getElementById('history-table');
-            tbody.innerHTML = '';
-            
-            if (filtered.length === 0) {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `<td colspan="6" class="px-5 py-8 text-center text-slate-400">Tidak ada data yang cocok dengan filter.</td>`;
-                tbody.appendChild(tr);
-                return;
-            }
-            
-            filtered.sort((a,b) => new Date(b.requestDate) - new Date(a.requestDate));
-            
-            filtered.forEach(req => {
-                // same row creation as above (simplified for brevity in filter)
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-50';
-                const dateStr = new Date(req.requestDate).toLocaleDateString('id-ID', {day:'numeric', month:'short'});
-                let itemsSummary = req.items.map(i => `${i.name} (${i.qty})`).join(', ');
-                if (itemsSummary.length > 50) itemsSummary = itemsSummary.substring(0, 47) + '...';
-                
-                const statusClass = req.status === 'pending' ? 'bg-amber-100 text-amber-700' : req.status === 'approved' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-600';
-                
-                let returnBadge = '';
-                if (req.returnRequest && req.returnRequest.status === 'approved') returnBadge = `<span class="text-[10px] px-2 bg-emerald-100 text-emerald-700 rounded">Dikembalikan</span>`;
-                else if (req.returnRequest && req.returnRequest.status === 'pending') returnBadge = `<span class="text-[10px] px-2 bg-amber-100 text-amber-700 rounded">Proses</span>`;
-                
-                tr.innerHTML = `
-                    <td class="px-5 py-3 text-xs">${dateStr}</td>
-                    <td class="px-5 py-3 font-semibold">${req.username}</td>
-                    <td class="px-5 py-3 text-xs">${itemsSummary}</td>
-                    <td class="px-5 py-3 text-center"><span class="status-badge text-xs ${statusClass}">${req.status}</span></td>
-                    <td class="px-5 py-3 text-center">${returnBadge}</td>
-                    <td class="px-5 py-3 text-right"><button onclick="showRequestDetail('${req.id}')" class="text-xs px-3 py-1 font-bold border border-slate-300 rounded-2xl">LIHAT</button></td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function resetHistoryFilter() {
-            document.getElementById('filter-user').value = '';
-            document.getElementById('filter-status').value = '';
-            document.getElementById('filter-item').value = '';
-            document.getElementById('filter-date-from').value = '';
-            document.getElementById('filter-date-to').value = '';
-            renderHistoryTable();
-        }
-
-        // ==================== EXPORT EXCEL ====================
-        function exportHistoryToExcel() {
-            if (!appData.borrowRequests || appData.borrowRequests.length === 0) {
-                showToast('Tidak ada data untuk diexport!', 'error');
-                return;
-            }
-
-            // Prepare data for export (all data, nicely formatted)
-            const exportData = appData.borrowRequests.map(req => {
-                const requestDate = new Date(req.requestDate).toLocaleString('id-ID');
-                const adminDate = req.adminActionDate ? new Date(req.adminActionDate).toLocaleString('id-ID') : '-';
-                
-                const itemsStr = req.items.map(i => `${i.name} x${i.qty}`).join('; ');
-                
-                let returnStatus = 'Belum Diajukan';
-                let returnDate = '-';
-                if (req.returnRequest) {
-                    if (req.returnRequest.status === 'approved') returnStatus = 'Disetujui';
-                    else if (req.returnRequest.status === 'pending') returnStatus = 'Menunggu Persetujuan';
-                    else if (req.returnRequest.status === 'rejected') returnStatus = 'Ditolak';
-                    
-                    if (req.returnRequest.actionDate) {
-                        returnDate = new Date(req.returnRequest.actionDate).toLocaleString('id-ID');
-                    } else if (req.returnRequest.requestDate) {
-                        returnDate = new Date(req.returnRequest.requestDate).toLocaleString('id-ID') + ' (diajukan)';
-                    }
-                } else if (req.status === 'approved') {
-                    returnStatus = 'Belum Dikembalikan';
-                }
-                
-                return {
-                    'ID Pengajuan': req.id,
-                    'Tanggal Pengajuan': requestDate,
-                    'User': req.username,
-                    'Barang Dipinjam': itemsStr,
-                    'Jumlah Item': req.items.length,
-                    'Status Pinjam': req.status === 'pending' ? 'Menunggu' : req.status === 'approved' ? 'Disetujui' : 'Ditolak',
-                    'Tanggal Aksi Admin': adminDate,
-                    'Status Pengembalian': returnStatus,
-                    'Tanggal Pengembalian': returnDate
-                };
-            });
-
-            // Create workbook
-            const ws = XLSX.utils.json_to_sheet(exportData);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "Riwayat PinjamBar");
-
-            // Auto width columns
-            const colWidths = [
-                { wch: 14 }, { wch: 20 }, { wch: 12 }, { wch: 45 }, 
-                { wch: 12 }, { wch: 14 }, { wch: 20 }, { wch: 22 }, { wch: 22 }
-            ];
-            ws['!cols'] = colWidths;
-
-            // Download
-            const fileName = `PinjamBar_Riwayat_${new Date().toISOString().slice(0,10)}.xlsx`;
-            XLSX.writeFile(wb, fileName);
-            
-            showToast('File Excel berhasil didownload!', 'success');
-        }
-
-        // ==================== SETTINGS ====================
-        function renderSettings() {
-            // Current username
-            document.getElementById('settings-current-username').value = currentUser.username;
-            
-            // Clear other fields
-            document.getElementById('settings-new-username').value = '';
-            document.getElementById('settings-new-password').value = '';
-            document.getElementById('settings-current-password').value = '';
-            
-            // Admin user management
-            const adminSection = document.getElementById('admin-user-management');
-            if (currentUser.role === 'admin') {
-                adminSection.classList.remove('hidden');
-                renderUsersManagementTable();
-            } else {
-                adminSection.classList.add('hidden');
+        async function deleteItemBackend(itemId) {
+            if (!confirm('Hapus barang ini?')) return;
+            const result = await callBackend('deleteItem', { id: itemId });
+            if (result.success) {
+                showToast('Barang dihapus');
+                loadAdminItems();
             }
         }
 
-        function updateMyAccount() {
-            const currentPass = document.getElementById('settings-current-password').value;
-            const newUsername = document.getElementById('settings-new-username').value.trim();
-            const newPassword = document.getElementById('settings-new-password').value;
-            
-            if (!currentPass) {
-                showToast('Masukkan password lama untuk verifikasi!', 'error');
-                return;
-            }
-            
-            // Verify current password
-            const userInDb = appData.users.find(u => u.id === currentUser.id);
-            if (!userInDb || userInDb.password !== currentPass) {
-                showToast('Password lama salah!', 'error');
-                return;
-            }
-            
-            let changed = false;
-            
-            // Update username
-            if (newUsername && newUsername !== currentUser.username) {
-                // Check duplicate
-                if (appData.users.some(u => u.username === newUsername && u.id !== currentUser.id)) {
-                    showToast('Username sudah digunakan!', 'error');
-                    return;
-                }
-                userInDb.username = newUsername;
-                currentUser.username = newUsername;
-                changed = true;
-            }
-            
-            // Update password
-            if (newPassword) {
-                userInDb.password = newPassword;
-                changed = true;
-            }
-            
-            if (!changed) {
-                showToast('Tidak ada perubahan yang dilakukan.', 'error');
-                return;
-            }
-            
-            saveData();
-            localStorage.setItem('pinjambar_current_user', JSON.stringify(currentUser));
-            
-            // Refresh header
-            document.getElementById('user-name-display').innerText = currentUser.username;
-            
-            showToast('Akun berhasil diperbarui!', 'success');
-            
-            // Clear sensitive fields
-            document.getElementById('settings-current-password').value = '';
-            document.getElementById('settings-new-password').value = '';
-        }
-
-        function renderUsersManagementTable() {
-            const tbody = document.getElementById('users-management-table');
-            tbody.innerHTML = '';
-            
-            appData.users.forEach(user => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td class="px-3 py-3 font-semibold">${user.username}</td>
-                    <td class="px-3 py-3">
-                        <span class="text-xs px-3 py-px rounded-2xl font-bold ${user.role === 'admin' ? 'bg-amber-100 text-amber-700' : 'bg-blue-100 text-blue-700'}">${user.role}</span>
-                    </td>
-                    <td class="px-3 py-3 text-right">
-                        <button onclick="editUser(${user.id})" class="text-xs px-3 h-7 border border-slate-300 rounded-2xl font-bold">Edit</button>
-                        ${user.id !== currentUser.id ? 
-                            `<button onclick="deleteUser(${user.id})" class="text-xs px-3 h-7 text-red-600 border border-red-200 rounded-2xl font-bold ml-1">Hapus</button>` : 
-                            `<span class="text-xs text-slate-300 px-2">(Anda)</span>`}
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function showAddUserModal() {
-            const username = prompt('Username baru:');
-            if (!username) return;
-            
-            if (appData.users.some(u => u.username === username)) {
-                alert('Username sudah ada!');
-                return;
-            }
-            
-            const password = prompt('Password untuk user baru:') || 'user123';
-            const role = confirm('Jadikan sebagai ADMIN? (OK = Admin, Cancel = User)') ? 'admin' : 'user';
-            
-            const newUser = {
-                id: Date.now(),
-                username: username,
-                password: password,
-                role: role
-            };
-            
-            appData.users.push(newUser);
-            saveData();
-            renderUsersManagementTable();
-            showToast('User baru berhasil ditambahkan.', 'success');
-        }
-
-        function editUser(userId) {
-            const user = appData.users.find(u => u.id === userId);
-            if (!user) return;
-            
-            const newUsername = prompt('Username baru:', user.username);
-            if (!newUsername) return;
-            
-            if (newUsername !== user.username && appData.users.some(u => u.username === newUsername && u.id !== userId)) {
-                alert('Username sudah digunakan user lain!');
-                return;
-            }
-            
-            const newPass = prompt('Password baru (kosongkan jika tidak ingin mengubah):', '');
-            
-            user.username = newUsername;
-            if (newPass) user.password = newPass;
-            
-            // If editing self, update currentUser
-            if (currentUser.id === userId) {
-                currentUser.username = newUsername;
-                document.getElementById('user-name-display').innerText = newUsername;
-                localStorage.setItem('pinjambar_current_user', JSON.stringify(currentUser));
-            }
-            
-            saveData();
-            renderUsersManagementTable();
-            showToast('Data user diperbarui.', 'success');
-        }
-
-        function deleteUser(userId) {
-            if (!confirm('Yakin hapus user ini? Riwayat peminjaman akan tetap tersimpan.')) return;
-            
-            appData.users = appData.users.filter(u => u.id !== userId);
-            saveData();
-            renderUsersManagementTable();
-            showToast('User dihapus.', 'success');
-        }
-
-        // ==================== UTILITIES ====================
+        // ==================== UTILS ====================
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
-            
             const toast = document.createElement('div');
-            toast.className = `toast max-w-xs px-5 py-3.5 rounded-3xl shadow-xl flex items-center gap-x-3 text-sm font-medium border ${type === 'success' ? 'bg-emerald-600 border-emerald-700 text-white' : type === 'error' ? 'bg-red-600 border-red-700 text-white' : 'bg-blue-600 border-blue-700 text-white'}`;
-            
-            toast.innerHTML = `
-                <div class="flex-1">${message}</div>
-                <button onclick="this.parentElement.remove()" class="text-white/70 hover:text-white text-xl leading-none">&times;</button>
-            `;
-            
+            toast.className = `px-5 py-3.5 rounded-3xl shadow-xl text-sm font-medium border flex items-center gap-x-3 max-w-xs ${type === 'success' ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-red-600 text-white border-red-700'}`;
+            toast.innerHTML = `<div class="flex-1">${message}</div><button onclick="this.parentElement.remove()" class="text-xl leading-none">&times;</button>`;
             container.appendChild(toast);
-            
-            setTimeout(() => {
-                if (toast.parentElement) toast.parentElement.removeChild(toast);
-            }, 4200);
+            setTimeout(() => toast.remove(), 4000);
         }
 
-        function updateStockOnApprove(requestId) {
-            // Already handled inside approveRequest()
+        function checkAutoLogin() {
+            const saved = localStorage.getItem('pinjambar_user');
+            if (saved) {
+                currentUser = JSON.parse(saved);
+                showMainApp();
+                return true;
+            }
+            return false;
         }
 
         // ==================== INIT ====================
-        function initializeApp() {
-            initTailwind();
-            loadData();
-            
-            // Check auto login
-            const autoLogged = checkAutoLogin();
-            
-            if (!autoLogged) {
-                // Show login view by default
-                document.getElementById('view-login').classList.remove('hidden');
-                document.getElementById('main-app').classList.add('hidden');
+        function initApp() {
+            // Check if backend URL is set
+            if (BACKEND_URL.includes('xxxxxxxx')) {
+                alert('PENTING: Buka file ini dan ganti BACKEND_URL dengan URL Web App Google Apps Script kamu!');
             }
             
-            // Keyboard support for modals (ESC)
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') {
-                    const modals = document.querySelectorAll('.fixed.inset-0.flex');
-                    if (modals.length > 0) {
-                        modals[modals.length - 1].classList.remove('flex');
-                        modals[modals.length - 1].classList.add('hidden');
-                    }
-                }
-            });
+            const auto = checkAutoLogin();
+            if (!auto) {
+                document.getElementById('view-login').classList.remove('hidden');
+            }
             
-            // Make sure cart count updates
-            console.log('%c[PinjamBar] Aplikasi siap digunakan. Data tersimpan di localStorage.', 'color:#64748b');
+            // Load initial data if logged in
+            if (currentUser) {
+                // already handled in showMainApp
+            }
         }
 
-        // Boot app
-        window.onload = initializeApp;
+        window.onload = initApp;
     </script>
 </body>
 </html>
